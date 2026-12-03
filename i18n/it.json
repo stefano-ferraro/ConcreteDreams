@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Concrete Dreams — Nessuno può fermare la fame",
+    "description": "Concrete Dreams: streetwear dalla strada, per la strada. Bomber, t-shirt e cappelli Dreamer.",
+    "locale": "it-IT"
+  },
+  "nav": {
+    "label": "Navigazione principale",
+    "wall": "Il muro",
+    "about": "Chi siamo",
+    "contact": "Contatti",
+    "language": "Lingua",
+    "bag": "Borsa"
+  },
+  "hero": {
+    "kicker": "Dalla strada, per la strada",
+    "line1": "Nessuno",
+    "line2": "può fermare",
+    "line3": "la fame.",
+    "lede": "Tutto quello che abbiamo è attaccato a questo muro. Quando si stacca, è finito.",
+    "cta": "Vai al muro",
+    "posterLabel": "In evidenza"
+  },
+  "wall": {
+    "title": "Il muro",
+    "note": "Prezzi tagliati finché dura.",
+    "loadError": "Il muro non si è caricato. Riprova tra un attimo."
+  },
+  "product": {
+    "sale": "Saldo",
+    "size": "Taglia",
+    "oneSize": "Taglia unica",
+    "soldOut": "Finito",
+    "add": "Mettilo in borsa",
+    "added": "Preso.",
+    "pickSize": "Prima scegli la taglia.",
+    "was": "Prima",
+    "now": "Ora",
+    "photoSoon": "foto in arrivo"
+  },
+  "street": {
+    "title": "Per strada"
+  },
+  "about": {
+    "label": "Chi siamo",
+    "title": "Fatto per chi non aspetta il permesso.",
+    "body1": "Concrete Dreams nasce in strada e ci torna. Non inseguiamo i trend: facciamo la roba che metteremmo noi.",
+    "body2": "Pochi pezzi, fatti bene, venduti senza giri di parole.",
+    "slogan": "Nessuno può fermare la fame."
+  },
+  "footer": {
+    "label": "Link utili",
+    "shop": "Shop",
+    "help": "Aiuto",
+    "contact": "Scrivici",
+    "shipping": "Spedizioni",
+    "returns": "Resi e rimborsi",
+    "privacy": "Privacy",
+    "terms": "Termini di servizio",
+    "rights": "Tutti i diritti riservati."
+  },
+  "cart": {
+    "title": "La tua borsa",
+    "close": "Chiudi la borsa",
+    "empty": "Vuota. Per ora.",
+    "size": "Taglia",
+    "decrease": "Uno in meno",
+    "increase": "Uno in più",
+    "remove": "Togli",
+    "total": "Totale",
+    "checkout": "Vai al pagamento",
+    "checkoutPending": "Il pagamento su questo sito arriva a breve. Per ordinare adesso, passa dallo shop:",
+    "shopLink": "concretedreams.it"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Concrete Dreams — No one can stop the hunger",
+    "description": "Concrete Dreams: streetwear from the streets, to the streets. Bombers, tees and Dreamer hats.",
+    "locale": "en"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "wall": "The wall",
+    "about": "Who we are",
+    "contact": "Contact",
+    "language": "Language",
+    "bag": "Bag"
+  },
+  "hero": {
+    "kicker": "From the streets, to the streets",
+    "line1": "No one",
+    "line2": "can stop",
+    "line3": "the hunger.",
+    "lede": "Everything we've got is pasted on this wall. Once it's torn down, it's gone.",
+    "cta": "Hit the wall",
+    "posterLabel": "Up front"
+  },
+  "wall": {
+    "title": "The wall",
+    "note": "Prices cut while it lasts.",
+    "loadError": "The wall didn't load. Give it another second."
+  },
+  "product": {
+    "sale": "Sale",
+    "size": "Size",
+    "oneSize": "One size",
+    "soldOut": "Gone",
+    "add": "Put it in the bag",
+    "added": "Got it.",
+    "pickSize": "Pick a size first.",
+    "was": "Was",
+    "now": "Now",
+    "photoSoon": "photo coming"
+  },
+  "street": {
+    "title": "On the street"
+  },
+  "about": {
+    "label": "Who we are",
+    "title": "For people who don't wait for permission.",
+    "body1": "Concrete Dreams comes from the street and goes back to it. We don't chase trends. We make what we'd wear ourselves.",
+    "body2": "Few pieces, made right, sold straight.",
+    "slogan": "No one can stop the hunger."
+  },
+  "footer": {
+    "label": "Useful links",
+    "shop": "Shop",
+    "help": "Help",
+    "contact": "Write to us",
+    "shipping": "Shipping",
+    "returns": "Returns & refunds",
+    "privacy": "Privacy",
+    "terms": "Terms of service",
+    "rights": "All rights reserved."
+  },
+  "cart": {
+    "title": "Your bag",
+    "close": "Close bag",
+    "empty": "Empty. For now.",
+    "size": "Size",
+    "decrease": "One less",
+    "increase": "One more",
+    "remove": "Remove",
+    "total": "Total",
+    "checkout": "Go to checkout",
+    "checkoutPending": "Checkout on this site is coming soon. To order right now, use the shop:",
+    "shopLink": "concretedreams.it"
+  }
+}
