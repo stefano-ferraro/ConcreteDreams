@@ -572,7 +572,7 @@ button { background: none; border: 0; cursor: pointer; }
   .street__strip { grid-template-columns: 1fr 1fr; }
 
   .newsletter__form { flex-direction: column; gap: 8px; }
-  .newsletter__input { border-right: var(--rule); }
+  .newsletter__input { flex: none; height: 56px; border-right: var(--rule); }
   .newsletter__button { height: 56px; }
 
   .footer { grid-template-columns: 1fr; }
