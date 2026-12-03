@@ -1,7 +1,4 @@
-/* ═══════════════════════════════════════════
-   Concrete Dreams — Alternative Redesign
-   main.js
-═══════════════════════════════════════════ */
+/* Concrete Dreams — page behaviour */
 
 'use strict';
 
@@ -181,7 +178,9 @@ function initAddToCart() {
       const product = btn.closest('[data-product]') || btn.closest('.product');
       const size = product?.querySelector('.sz.selected')?.dataset.size ?? null;
 
-      cart.add(btn.dataset.name, btn.dataset.price, size);
+      const name  = product.querySelector('.product__name').textContent.trim().replace(/\s+/g, ' ');
+      const price = product.dataset.price;
+      cart.add(name, price, size);
       cartDrawer.open();
 
       // Brief confirmation on the button itself

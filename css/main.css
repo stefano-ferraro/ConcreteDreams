@@ -1,8 +1,5 @@
-/* ═══════════════════════════════════════════
-   Concrete Dreams — Alternative Redesign
-   Palette: Black · Off-White · Orange (#ff9a48)
-   Fonts: Cormorant Garamond · Oswald · Inter
-═══════════════════════════════════════════ */
+/* Concrete Dreams — main stylesheet
+   Palette: black · off-white · orange (#ff9a48) */
 
 /* ── Variables ── */
 :root {
@@ -28,6 +25,11 @@
   --nav-h:   62px;
   --max-w:   1380px;
   --gutter:  48px;
+
+
+  /* Grain textures (SVG noise), ported from the first concept */
+  --grain-dark:  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --grain-light: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -621,24 +623,13 @@ s      { text-decoration: line-through; }
   color: var(--white);
   border-color: var(--black);
 }
-.sz--out {
+.sz:disabled {
   color: var(--grey-200);
   border-color: var(--grey-100);
   text-decoration: line-through;
   cursor: not-allowed;
 }
 
-.sizes__note {
-  font-size: 12px;
-  font-style: italic;
-  color: var(--grey-500);
-}
-.sizes__waitlist {
-  color: var(--orange);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  font-style: normal;
-}
 
 
 /* ══════════════════════════════════════════

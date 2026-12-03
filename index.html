@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Concrete Dreams</title>
   <meta name="description" content="No one can stop the hunger. Concrete Dreams — from the streets to the streets.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 
@@ -35,12 +36,12 @@
 
   <!-- ══ HERO ══ -->
   <!--
-    HERO IMAGE: place any photo at images/hero.jpg
+    HERO IMAGE: place any photo at images/hero/hero.jpg
     Portrait or landscape work — a dark overlay is applied automatically.
     Remove the src to show the plain dark background.
   -->
   <section class="hero" id="hero">
-    <img class="hero__bg" src="images/hero.jpg" alt="" aria-hidden="true">
+    <img class="hero__bg" src="images/hero/hero.jpg" alt="" aria-hidden="true">
     <div class="hero__overlay" aria-hidden="true"></div>
 
     <div class="hero__inner">
@@ -100,14 +101,14 @@
 
     <!-- ── Product 01 : Paisley Rebellion Bomber — image left ── -->
     <!--
-      PRODUCT IMAGE: images/jacket.jpg
+      PRODUCT IMAGE: images/products/paisley-rebellion-bomber-1.webp
       Portrait ratio (3:4). The placeholder text shows when the file is missing.
     -->
-    <article class="product product--img-left" id="product-bomber" data-product="bomber">
+    <article class="product product--img-left" id="product-bomber" data-product="paisley-rebellion-bomber" data-price="109.96">
       <div class="product__media">
         <img
           class="product__photo"
-          src="images/jacket.jpg"
+          src="images/products/paisley-rebellion-bomber-1.webp"
           alt="Paisley Rebellion Bomber jacket"
         >
         <div class="product__ph" aria-hidden="true">
@@ -137,21 +138,17 @@
         </div>
 
         <div class="product__actions">
-          <button
-            class="btn btn--dark btn--full add-to-cart"
-            data-name="Paisley Rebellion Bomber"
-            data-price="109.96"
-          >Add to Cart</button>
+          <button class="btn btn--dark btn--full add-to-cart">Add to Cart</button>
         </div>
       </div>
     </article>
 
     <!-- ── Product 02 : GRorDT Tee — image right ── -->
     <!--
-      PRODUCT IMAGE: images/tee.jpg
+      PRODUCT IMAGE: images/products/grordt-tee-1.webp
       Portrait ratio (3:4). The placeholder text shows when the file is missing.
     -->
-    <article class="product product--img-right" id="product-tee" data-product="tee">
+    <article class="product product--img-right" id="product-tee" data-product="grordt-tee" data-price="49.96">
       <div class="product__body">
         <p class="eyebrow">Tops</p>
         <h3 class="product__name">GRorDT<br>Tee</h3>
@@ -170,18 +167,14 @@
         </div>
 
         <div class="product__actions">
-          <button
-            class="btn btn--dark btn--full add-to-cart"
-            data-name="GRorDT Tee"
-            data-price="49.96"
-          >Add to Cart</button>
+          <button class="btn btn--dark btn--full add-to-cart">Add to Cart</button>
         </div>
       </div>
 
       <div class="product__media">
         <img
           class="product__photo"
-          src="images/tee.jpg"
+          src="images/products/grordt-tee-1.webp"
           alt="GRorDT Tee"
         >
         <div class="product__ph product__ph--light" aria-hidden="true">
@@ -198,9 +191,9 @@
   <!-- ══ LOOKBOOK STRIP ══ -->
   <!--
     LOOKBOOK IMAGES:
-      images/look-1.jpg  (large left panel — portrait works best)
-      images/look-2.jpg  (top right)
-      images/look-3.jpg  (bottom right)
+      images/lookbook/look-1.jpg  (large left panel — portrait works best)
+      images/lookbook/look-2.jpg  (top right)
+      images/lookbook/look-3.jpg  (bottom right)
     Drop the files in and they appear automatically.
   -->
   <section class="lookbook">
@@ -211,15 +204,15 @@
 
     <div class="lookbook__grid">
       <div class="lookbook__cell lookbook__cell--main">
-        <img class="lookbook__img" src="images/look-1.jpg" alt="Lookbook photo 1">
+        <img class="lookbook__img" src="images/lookbook/look-1.jpg" alt="Lookbook photo 1">
         <div class="lookbook__ph" aria-hidden="true">01</div>
       </div>
       <div class="lookbook__cell">
-        <img class="lookbook__img" src="images/look-2.jpg" alt="Lookbook photo 2">
+        <img class="lookbook__img" src="images/lookbook/look-2.jpg" alt="Lookbook photo 2">
         <div class="lookbook__ph" aria-hidden="true">02</div>
       </div>
       <div class="lookbook__cell">
-        <img class="lookbook__img" src="images/look-3.jpg" alt="Lookbook photo 3">
+        <img class="lookbook__img" src="images/lookbook/look-3.jpg" alt="Lookbook photo 3">
         <div class="lookbook__ph" aria-hidden="true">03</div>
       </div>
     </div>
@@ -333,6 +326,6 @@
     </div>
   </div>
 
-  <script src="main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
