@@ -69,7 +69,7 @@ This is Shopify's *cart permalink*. It opens checkout with the items and quantit
 - With option A, `available` in `products.json` is updated by hand when a size sells out. Checkout itself never oversells, because Shopify blocks it.
 - With option B, availability comes live from the Storefront API and the `available` fields can go.
 
-**Prices:** whoever changes a price in Shopify must also change `price` / `compareAtPrice` in `products.json`. Checkout always charges the Shopify price. If they differ, the customer sees one price on the poster and another at checkout. Option B removes that risk.
+**Prices:** whoever changes a price in Shopify must also change `price` / `compareAtPrice` in `products.json`. Checkout always charges the Shopify price. If they differ, the customer sees one price on the site and another at checkout. Option B removes that risk.
 
 ---
 
@@ -117,12 +117,12 @@ Email: if you receive mail at `@concretedreams.it`, **don't touch the MX/TXT rec
 Old links on Instagram, Google and in customers' emails point at Shopify paths on the main domain. Add a `_redirects` file to the repo, using the real handles from step 2:
 
 ```
-# Products → their poster on the wall
-/products/paisley-rebellion-bomber-jacket   /#poster-paisley-rebellion-bomber   301
-/products/grordt-t-shirt                    /#poster-grordt-tee                 301
+# Products → their product view
+/products/paisley-rebellion-bomber-jacket   /#paisley-rebellion-bomber   301
+/products/grordt-t-shirt                    /#grordt-tee                 301
 # …one line per product
-/products/*        /#wall                                         301
-/collections/*     /#wall                                         301
+/products/*        /#shop                                         301
+/collections/*     /#shop                                         301
 
 # These stay on Shopify
 /cart/*            https://shop.concretedreams.it/cart/:splat     301
@@ -191,7 +191,7 @@ Have someone qualified (accountant or consultant) check the following; this list
 - [ ] `shop.concretedreams.it` CNAME added, SSL active, set as primary in Shopify
 - [ ] `shopUrl` and footer links updated to `shop.`, pushed
 - [ ] Apex and `www` pointed at Netlify; HTTPS active on all three hostnames
-- [ ] Old product URLs redirect to the right posters
+- [ ] Old product URLs open the right product
 - [ ] One real order placed and refunded
 
 **After**

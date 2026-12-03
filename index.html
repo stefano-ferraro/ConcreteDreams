@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders:wght@800;900&family=Big+Shoulders+Stencil:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <noscript><style>.is-loading .site { opacity: 1; }</style></noscript>
   <script type="module" src="js/main.js"></script>
@@ -28,13 +28,16 @@
 
   <div class="site">
     <header class="masthead">
-      <a href="#top" class="masthead__logo">Concrete<br>Dreams</a>
-
       <nav class="masthead__nav" data-i18n-attr="aria-label:nav.label">
-        <a href="#wall" data-i18n="nav.wall"></a>
+        <a href="#shop" data-i18n="nav.shop"></a>
         <a href="#about" data-i18n="nav.about"></a>
-        <a href="#contact" data-i18n="nav.contact"></a>
       </nav>
+
+      <!-- Logo: drop the file at assets/logo.png; the plain wordmark shows until then -->
+      <a href="#top" class="masthead__logo logo" aria-label="Concrete Dreams">
+        <img class="logo__image" data-src="assets/logo.png" alt="">
+        <span class="logo__fallback" aria-hidden="true">Concrete Dreams</span>
+      </a>
 
       <div class="masthead__tools">
         <div class="lang-switch" role="group" data-i18n-attr="aria-label:nav.language">
@@ -49,83 +52,79 @@
     </header>
 
     <main id="top">
+      <!-- Hero: the chrome logo video (assets/hero.mp4). Until it exists, the logo lockup fills the space. -->
       <section class="hero" aria-labelledby="heroTitle">
-        <div class="hero__words">
-          <p class="hero__kicker" data-i18n="hero.kicker"></p>
-          <h1 class="hero__title" id="heroTitle">
-            <span data-i18n="hero.line1"></span>
-            <span data-i18n="hero.line2"></span>
-            <span class="hero__title-hit" data-i18n="hero.line3"></span>
-          </h1>
-          <p class="hero__lede" data-i18n="hero.lede"></p>
-          <a href="#wall" class="hero__cta"><span data-i18n="hero.cta"></span> <span aria-hidden="true">↓</span></a>
+        <h1 class="visually-hidden" id="heroTitle">Concrete Dreams</h1>
+        <div class="hero__lockup">
+          <div class="logo logo--large">
+            <img class="logo__image" data-src="assets/logo.png" alt="">
+            <span class="logo__fallback" aria-hidden="true">Concrete Dreams</span>
+          </div>
+          <p class="hero__tagline" data-i18n="hero.tagline"></p>
         </div>
-
-        <!-- Filled by js/products.js with the product marked "featured" in data/products.json -->
-        <a class="hero__poster" id="heroPoster" href="#wall" hidden>
-          <span class="hero__poster-label" data-i18n="hero.posterLabel"></span>
-          <span class="hero__poster-frame">
-            <img class="hero__poster-photo" alt="" width="1200" height="1600">
-          </span>
-          <span class="hero__poster-name"></span>
-          <span class="price-tag hero__poster-price"></span>
-        </a>
+        <video class="hero__video" muted loop playsinline preload="metadata" data-i18n-attr="aria-label:hero.videoLabel" hidden>
+          <source data-src="assets/hero.mp4" type="video/mp4">
+        </video>
       </section>
 
-      <section class="wall" id="wall" aria-labelledby="wallTitle">
-        <header class="wall__head">
-          <h2 class="wall__title" id="wallTitle" data-i18n="wall.title"></h2>
-          <p class="wall__note" data-i18n="wall.note"></p>
-        </header>
-        <div class="wall__grid" id="wallGrid"></div>
-        <p class="wall__error" id="wallError" data-i18n="wall.loadError" hidden></p>
+      <section class="shop" id="shop" aria-labelledby="shopTitle">
+        <h2 class="visually-hidden" id="shopTitle" data-i18n="shop.title"></h2>
+        <ul class="shop__grid" id="shopGrid"></ul>
+        <p class="shop__error" id="shopError" data-i18n="shop.loadError" hidden></p>
       </section>
 
       <!-- Shown only once at least one photo exists in images/lookbook/ -->
       <section class="street" id="street" aria-labelledby="streetTitle" hidden>
         <h2 class="street__title" id="streetTitle" data-i18n="street.title"></h2>
         <div class="street__strip">
-          <img class="street__photo" data-src="images/lookbook/look-1.jpg" alt="" loading="lazy">
-          <img class="street__photo" data-src="images/lookbook/look-2.jpg" alt="" loading="lazy">
-          <img class="street__photo" data-src="images/lookbook/look-3.jpg" alt="" loading="lazy">
+          <img class="street__photo" data-src="images/lookbook/look-1.jpg" alt="">
+          <img class="street__photo" data-src="images/lookbook/look-2.jpg" alt="">
+          <img class="street__photo" data-src="images/lookbook/look-3.jpg" alt="">
         </div>
       </section>
 
       <section class="about" id="about" aria-labelledby="aboutTitle">
-        <p class="about__label" data-i18n="about.label"></p>
         <h2 class="about__title" id="aboutTitle" data-i18n="about.title"></h2>
         <div class="about__text">
           <p data-i18n="about.body1"></p>
           <p data-i18n="about.body2"></p>
         </div>
-        <p class="about__slogan" data-i18n="about.slogan"></p>
       </section>
     </main>
 
     <footer class="footer" id="contact">
-      <p class="footer__logo">Concrete<br>Dreams</p>
       <nav class="footer__links" data-i18n-attr="aria-label:footer.label">
-        <div>
-          <p class="footer__head" data-i18n="footer.shop"></p>
-          <ul>
-            <li><a href="#wall" data-i18n="nav.wall"></a></li>
-            <li><a href="#about" data-i18n="nav.about"></a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__head" data-i18n="footer.help"></p>
-          <ul>
-            <li><a href="https://concretedreams.it/pages/contact" data-i18n="footer.contact"></a></li>
-            <li><a href="https://concretedreams.it/policies/shipping-policy" data-i18n="footer.shipping"></a></li>
-            <li><a href="https://concretedreams.it/policies/refund-policy" data-i18n="footer.returns"></a></li>
-            <li><a href="https://concretedreams.it/policies/privacy-policy" data-i18n="footer.privacy"></a></li>
-            <li><a href="https://concretedreams.it/policies/terms-of-service" data-i18n="footer.terms"></a></li>
-          </ul>
-        </div>
+        <a href="https://concretedreams.it/pages/contact" data-i18n="footer.contact"></a>
+        <a href="https://concretedreams.it/policies/shipping-policy" data-i18n="footer.shipping"></a>
+        <a href="https://concretedreams.it/policies/refund-policy" data-i18n="footer.returns"></a>
+        <a href="https://concretedreams.it/policies/privacy-policy" data-i18n="footer.privacy"></a>
+        <a href="https://concretedreams.it/policies/terms-of-service" data-i18n="footer.terms"></a>
       </nav>
       <p class="footer__legal">© <span id="year"></span> Concrete Dreams. <span data-i18n="footer.rights"></span></p>
     </footer>
   </div>
+
+  <!-- Product view: opened from the grid, or straight from a link like /#grordt-tee -->
+  <dialog class="product-view" id="productView" aria-labelledby="productViewName">
+    <button type="button" class="product-view__close" data-product-close data-i18n-attr="aria-label:product.close">✕</button>
+    <div class="product-view__media">
+      <img class="product-view__photo" alt="" width="1200" height="1600">
+      <p class="product-view__placeholder" data-i18n="product.photoSoon"></p>
+    </div>
+    <div class="product-view__body">
+      <h2 class="product-view__name" id="productViewName"></h2>
+      <p class="product-view__price price"></p>
+      <p class="product-view__description"></p>
+      <form class="product-view__form" novalidate>
+        <fieldset class="sizes">
+          <legend class="sizes__legend"></legend>
+          <div class="sizes__options"></div>
+        </fieldset>
+        <p class="product-view__error" role="alert"></p>
+        <button type="submit" class="button product-view__add"></button>
+      </form>
+    </div>
+  </dialog>
 
   <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
     <div class="cart__backdrop" data-cart-close></div>
@@ -138,7 +137,7 @@
       <ul class="cart__lines" id="cartLines"></ul>
       <footer class="cart__foot" id="cartFoot" hidden>
         <p class="cart__total"><span data-i18n="cart.total"></span> <strong id="cartTotal"></strong></p>
-        <a class="cart__checkout" id="cartCheckout" data-i18n="cart.checkout"></a>
+        <a class="button cart__checkout" id="cartCheckout" data-i18n="cart.checkout"></a>
         <p class="cart__pending" id="cartPending" hidden>
           <span data-i18n="cart.checkoutPending"></span>
           <a href="https://concretedreams.it" data-i18n="cart.shopLink"></a>
@@ -147,35 +146,19 @@
     </div>
   </aside>
 
-  <template id="posterTemplate">
-    <article class="poster">
-      <div class="poster__media">
-        <img class="poster__photo" alt="" width="1200" height="1600" loading="lazy">
-        <p class="poster__placeholder" aria-hidden="true">
-          <span class="poster__placeholder-name"></span>
-          <span class="poster__placeholder-note"></span>
-        </p>
-        <span class="poster__number" aria-hidden="true"></span>
-        <span class="poster__badge"></span>
-      </div>
-      <div class="poster__body">
-        <p class="poster__category"></p>
-        <h3 class="poster__name"></h3>
-        <p class="poster__description"></p>
-        <p class="poster__price">
-          <s class="poster__price-was"><span class="visually-hidden poster__price-was-label"></span> <span class="poster__price-was-value"></span></s>
-          <span class="price-tag"><span class="visually-hidden poster__price-now-label"></span> <span class="poster__price-now-value"></span></span>
-        </p>
-        <form class="poster__form" novalidate>
-          <fieldset class="sizes">
-            <legend class="sizes__legend"></legend>
-            <div class="sizes__options"></div>
-          </fieldset>
-          <p class="poster__error" role="alert"></p>
-          <button type="submit" class="poster__add"></button>
-        </form>
-      </div>
-    </article>
+  <template id="tileTemplate">
+    <li class="tile">
+      <a class="tile__link">
+        <span class="tile__media">
+          <img class="tile__photo" alt="" width="1200" height="1600" loading="lazy">
+          <span class="tile__placeholder"></span>
+        </span>
+        <span class="tile__info">
+          <span class="tile__name"></span>
+          <span class="tile__price price"></span>
+        </span>
+      </a>
+    </li>
   </template>
 
 </body>

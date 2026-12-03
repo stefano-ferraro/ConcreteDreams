@@ -1,9 +1,11 @@
-/* Builds the hero poster and the product wall from data/products.json. */
+/* The product grid and the product view, both built from data/products.json.
+   A product opens from its tile or straight from a link such as /#grordt-tee. */
 
 import { t, localized, formatPrice, onLanguageChange } from './i18n.js';
 
 let catalog = null;
-const posters = [];
+let openSlug = null;
+const tiles = [];
 
 export async function loadCatalog() {
   const response = await fetch('data/products.json');
@@ -16,12 +18,13 @@ export function findProduct(slug) {
   return catalog?.products.find(product => product.slug === slug);
 }
 
-export function isOnSale(product) {
-  return product.compareAtPrice != null && product.compareAtPrice > product.price;
-}
+const isOnSale = product => product.compareAtPrice != null && product.compareAtPrice > product.price;
+const hasSizes = product => product.variants.some(variant => variant.size);
+const isSoldOut = product => product.variants.every(variant => !variant.available);
 
-/** Shows the photo when the file exists; otherwise the placeholder stays. */
-export function showPhotoWhenReady(img, src, onLoad) {
+/** Shows the image once the file exists; until then the placeholder stays. */
+export function showImageWhenReady(img, src, onLoad) {
+  if (!src) return;
   img.addEventListener('load', () => {
     img.classList.add('is-loaded');
     onLoad?.();
@@ -29,144 +32,158 @@ export function showPhotoWhenReady(img, src, onLoad) {
   img.src = src;
 }
 
-function sizeLabel(variant) {
-  return variant.size ?? t('product.oneSize');
-}
-
-function buildSizeOptions(article, product) {
-  const container = article.querySelector('.sizes__options');
-  const hasSizes = product.variants.some(variant => variant.size);
-
-  if (!hasSizes) {
-    article.querySelector('.sizes').classList.add('sizes--single');
+/** Fills a .price element: old price struck through when on sale. */
+function fillPrice(el, product) {
+  el.replaceChildren();
+  if (isSoldOut(product)) {
+    el.textContent = t('product.soldOut');
     return;
   }
+  if (isOnSale(product)) {
+    const was = document.createElement('s');
+    was.className = 'price__was';
+    was.setAttribute('aria-label', `${t('product.was')} ${formatPrice(product.compareAtPrice)}`);
+    was.textContent = formatPrice(product.compareAtPrice);
+    el.append(was, ' ');
+  }
+  const now = document.createElement('span');
+  now.className = 'price__now';
+  if (isOnSale(product)) now.setAttribute('aria-label', `${t('product.now')} ${formatPrice(product.price)}`);
+  now.textContent = formatPrice(product.price);
+  el.append(now);
+}
 
-  product.variants.forEach(variant => {
+/* ── Grid ─────────────────────────────────────────────── */
+
+function fillTile(tile, product) {
+  const name = localized(product.name);
+  tile.querySelector('.tile__name').textContent = name;
+  tile.querySelector('.tile__photo').alt = name;
+  tile.querySelector('.tile__placeholder').textContent = t('product.photoSoon');
+  fillPrice(tile.querySelector('.tile__price'), product);
+}
+
+function buildTile(product) {
+  const tile = document.getElementById('tileTemplate').content.firstElementChild.cloneNode(true);
+  tile.querySelector('.tile__link').href = `#${product.slug}`;
+  showImageWhenReady(tile.querySelector('.tile__photo'), product.images?.[0], () => tile.classList.add('has-photo'));
+  fillTile(tile, product);
+  return tile;
+}
+
+/* ── Product view ─────────────────────────────────────── */
+
+const view = () => document.getElementById('productView');
+
+function buildSizeOptions(product) {
+  const container = view().querySelector('.sizes__options');
+  container.replaceChildren(...product.variants.filter(variant => variant.size).map(variant => {
     const label = document.createElement('label');
     label.className = 'size';
-
     const input = document.createElement('input');
     input.type = 'radio';
-    input.name = `size-${product.slug}`;
+    input.name = 'size';
     input.value = variant.size;
     input.disabled = !variant.available;
-
     const text = document.createElement('span');
     text.textContent = variant.size;
-
     label.append(input, text);
-    container.append(label);
-  });
+    return label;
+  }));
+  view().querySelector('.sizes').classList.toggle('sizes--single', !hasSizes(product));
 }
 
-function fillPosterText(article, product) {
+function fillViewText(product) {
+  const dialog = view();
   const name = localized(product.name);
-  const onSale = isOnSale(product);
-  const hasSizes = product.variants.some(variant => variant.size);
-  const soldOut = product.variants.every(variant => !variant.available);
+  dialog.querySelector('.product-view__name').textContent = name;
+  dialog.querySelector('.product-view__description').textContent = localized(product.description);
+  dialog.querySelector('.product-view__photo').alt = name;
+  dialog.querySelector('.sizes__legend').textContent = hasSizes(product) ? t('product.size') : t('product.oneSize');
+  fillPrice(dialog.querySelector('.product-view__price'), product);
 
-  article.querySelector('.poster__name').textContent = name;
-  article.querySelector('.poster__category').textContent = localized(product.category);
-  article.querySelector('.poster__description').textContent = localized(product.description);
-  article.querySelector('.poster__placeholder-name').textContent = name;
-  article.querySelector('.poster__placeholder-note').textContent = t('product.photoSoon');
-  article.querySelector('.poster__photo').alt = name;
-
-  const badge = article.querySelector('.poster__badge');
-  badge.textContent = soldOut ? t('product.soldOut') : t('product.sale');
-  badge.hidden = !soldOut && !onSale;
-
-  article.querySelector('.poster__price-was').hidden = !onSale;
-  if (onSale) {
-    article.querySelector('.poster__price-was-label').textContent = t('product.was');
-    article.querySelector('.poster__price-was-value').textContent = formatPrice(product.compareAtPrice);
-  }
-  article.querySelector('.poster__price-now-label').textContent = onSale ? t('product.now') : '';
-  article.querySelector('.poster__price-now-value').textContent = formatPrice(product.price);
-
-  article.querySelector('.sizes__legend').textContent = hasSizes ? t('product.size') : t('product.oneSize');
-
-  const addButton = article.querySelector('.poster__add');
-  addButton.textContent = soldOut ? t('product.soldOut') : t('product.add');
-  addButton.disabled = soldOut;
-  article.querySelector('.poster__error').textContent = '';
+  const add = dialog.querySelector('.product-view__add');
+  add.textContent = isSoldOut(product) ? t('product.soldOut') : t('product.add');
+  add.disabled = isSoldOut(product);
 }
 
-function buildPoster(product, index, onAdd) {
-  const template = document.getElementById('posterTemplate');
-  const article = template.content.firstElementChild.cloneNode(true);
+function openProduct(slug) {
+  const product = findProduct(slug);
+  if (!product) return;
+  const dialog = view();
+  openSlug = slug;
 
-  article.id = `poster-${product.slug}`;
-  article.querySelector('.poster__number').textContent = String(index + 1).padStart(2, '0');
+  const photo = dialog.querySelector('.product-view__photo');
+  dialog.classList.remove('has-photo');
+  photo.classList.remove('is-loaded');
+  photo.removeAttribute('src');
+  showImageWhenReady(photo, product.images?.[0], () => dialog.classList.add('has-photo'));
 
-  const photo = article.querySelector('.poster__photo');
-  if (product.images?.[0]) {
-    showPhotoWhenReady(photo, product.images[0], () => article.classList.add('has-photo'));
-  }
+  buildSizeOptions(product);
+  fillViewText(product);
+  dialog.querySelector('.product-view__error').textContent = '';
+  if (!dialog.open) dialog.showModal();
+}
 
-  buildSizeOptions(article, product);
-  fillPosterText(article, product);
+function clearHash() {
+  history.replaceState(null, '', location.pathname + location.search);
+}
 
-  const form = article.querySelector('.poster__form');
-  const error = article.querySelector('.poster__error');
-  const addButton = article.querySelector('.poster__add');
+function closeProduct() {
+  if (view().open) view().close();
+}
+
+function syncWithHash() {
+  const slug = decodeURIComponent(location.hash.slice(1));
+  if (findProduct(slug)) openProduct(slug);
+  else closeProduct();
+}
+
+function initProductView(onAdd) {
+  const dialog = view();
+  const form = dialog.querySelector('.product-view__form');
+  const error = dialog.querySelector('.product-view__error');
+
+  dialog.querySelector('[data-product-close]').addEventListener('click', closeProduct);
+  // A click on the backdrop lands on the <dialog> itself
+  dialog.addEventListener('click', event => { if (event.target === dialog) closeProduct(); });
+  dialog.addEventListener('close', () => {
+    openSlug = null;
+    if (findProduct(location.hash.slice(1))) clearHash();
+  });
 
   form.addEventListener('change', () => { error.textContent = ''; });
-
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const hasSizes = product.variants.some(variant => variant.size);
-    const chosen = form.querySelector('input[type="radio"]:checked')?.value ?? null;
-
-    if (hasSizes && !chosen) {
+    const product = findProduct(openSlug);
+    const size = form.querySelector('input[name="size"]:checked')?.value ?? null;
+    if (hasSizes(product) && !size) {
       error.textContent = t('product.pickSize');
-      form.querySelector('input[type="radio"]:not(:disabled)')?.focus();
+      form.querySelector('input[name="size"]:not(:disabled)')?.focus();
       return;
     }
-
-    onAdd(product.slug, chosen);
-    addButton.textContent = t('product.added');
-    addButton.classList.add('is-done');
-    setTimeout(() => {
-      addButton.textContent = t('product.add');
-      addButton.classList.remove('is-done');
-    }, 1400);
+    closeProduct();
+    onAdd(product.slug, size);
   });
 
-  return article;
+  window.addEventListener('hashchange', syncWithHash);
 }
 
-function fillHeroPoster(product) {
-  const link = document.getElementById('heroPoster');
-  if (!link || !product) return;
+/* ── Boot ─────────────────────────────────────────────── */
 
-  link.href = `#poster-${product.slug}`;
-  link.querySelector('.hero__poster-name').textContent = localized(product.name);
-  link.querySelector('.hero__poster-price').textContent = formatPrice(product.price);
-  link.querySelector('.hero__poster-photo').alt = localized(product.name);
-}
-
-export function renderStorefront({ onAdd }) {
-  const grid = document.getElementById('wallGrid');
-  const featured = catalog.products.find(product => product.featured) ?? catalog.products[0];
-
-  catalog.products.forEach((product, index) => {
-    const article = buildPoster(product, index, onAdd);
-    posters.push({ article, product });
-    grid.append(article);
+export function renderShop({ onAdd }) {
+  const grid = document.getElementById('shopGrid');
+  catalog.products.forEach(product => {
+    const tile = buildTile(product);
+    tiles.push({ tile, product });
+    grid.append(tile);
   });
 
-  const heroPoster = document.getElementById('heroPoster');
-  if (featured?.images?.[0]) {
-    showPhotoWhenReady(heroPoster.querySelector('.hero__poster-photo'), featured.images[0], () => {
-      heroPoster.hidden = false;
-    });
-  }
-  fillHeroPoster(featured);
+  initProductView(onAdd);
+  syncWithHash();
 
   onLanguageChange(() => {
-    posters.forEach(({ article, product }) => fillPosterText(article, product));
-    fillHeroPoster(featured);
+    tiles.forEach(({ tile, product }) => fillTile(tile, product));
+    if (openSlug) fillViewText(findProduct(openSlug));
   });
 }

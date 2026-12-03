@@ -6,53 +6,42 @@
   },
   "nav": {
     "label": "Main navigation",
-    "wall": "The wall",
+    "shop": "Shop",
     "about": "Who we are",
-    "contact": "Contact",
     "language": "Language",
     "cart": "Cart"
   },
   "hero": {
-    "kicker": "From the streets, to the streets",
-    "line1": "No one",
-    "line2": "can stop",
-    "line3": "the hunger.",
-    "lede": "Everything we've got is pasted on this wall. Once it's torn down, it's gone.",
-    "cta": "See the pieces",
-    "posterLabel": "Up front"
+    "tagline": "No one can stop the hunger.",
+    "videoLabel": "The Concrete Dreams logo in chrome"
   },
-  "wall": {
-    "title": "The wall",
-    "note": "Prices cut while it lasts.",
-    "loadError": "The wall didn't load. Give it another second."
+  "shop": {
+    "title": "All pieces",
+    "loadError": "The products didn't load. Reload the page."
   },
   "product": {
-    "sale": "Sale",
     "size": "Size",
     "oneSize": "One size",
-    "soldOut": "Gone",
+    "soldOut": "Sold out",
     "add": "Add to cart",
     "added": "Added.",
-    "pickSize": "Pick a size first.",
+    "pickSize": "Pick a size.",
     "was": "Was",
     "now": "Now",
-    "photoSoon": "photo coming"
+    "photoSoon": "Photo coming",
+    "close": "Close"
   },
   "street": {
     "title": "On the street"
   },
   "about": {
-    "label": "Who we are",
-    "title": "For people who don't wait for permission.",
+    "title": "Who we are",
     "body1": "Concrete Dreams comes from the street and goes back to it. We don't chase trends. We make what we'd wear ourselves.",
-    "body2": "Few pieces, made right, sold straight.",
-    "slogan": "No one can stop the hunger."
+    "body2": "Few pieces, made right, sold straight."
   },
   "footer": {
     "label": "Useful links",
-    "shop": "Shop",
-    "help": "Help",
-    "contact": "Write to us",
+    "contact": "Contact us",
     "shipping": "Shipping",
     "returns": "Returns & refunds",
     "privacy": "Privacy",
@@ -60,9 +49,9 @@
     "rights": "All rights reserved."
   },
   "cart": {
-    "title": "Your cart",
+    "title": "Cart",
     "close": "Close cart",
-    "empty": "Empty. For now.",
+    "empty": "Your cart is empty.",
     "size": "Size",
     "decrease": "One less",
     "increase": "One more",

@@ -4,13 +4,18 @@
   "products": [
     {
       "slug": "paisley-rebellion-bomber",
-      "featured": true,
-      "shopify": { "productId": null, "handle": null },
+      "shopify": {
+        "productId": null,
+        "handle": null
+      },
       "name": {
         "it": "Bomber “Paisley Rebellion”",
         "en": "“Paisley Rebellion” Bomber Jacket"
       },
-      "category": { "it": "Giacca", "en": "Outerwear" },
+      "category": {
+        "it": "Giacca",
+        "en": "Outerwear"
+      },
       "description": {
         "it": "Paisley bianco e nero sopra, nero pieno sotto. Zip lunga, tasche in paisley.",
         "en": "Black-and-white paisley up top, solid black below. Full zip, paisley pockets."
@@ -18,20 +23,40 @@
       "price": 79.96,
       "compareAtPrice": 119.96,
       "variants": [
-        { "size": "S", "shopifyVariantId": null, "available": true },
-        { "size": "M", "shopifyVariantId": null, "available": true },
-        { "size": "L", "shopifyVariantId": null, "available": true }
+        {
+          "size": "S",
+          "shopifyVariantId": null,
+          "available": true
+        },
+        {
+          "size": "M",
+          "shopifyVariantId": null,
+          "available": true
+        },
+        {
+          "size": "L",
+          "shopifyVariantId": null,
+          "available": true
+        }
       ],
-      "images": ["images/products/paisley-rebellion-bomber-1.webp"]
+      "images": [
+        "images/products/paisley-rebellion-bomber-1.webp"
+      ]
     },
     {
       "slug": "grordt-tee",
-      "shopify": { "productId": null, "handle": null },
+      "shopify": {
+        "productId": null,
+        "handle": null
+      },
       "name": {
         "it": "T-shirt “GRorDT”",
         "en": "“GRorDT” Tee"
       },
-      "category": { "it": "T-shirt", "en": "Tee" },
+      "category": {
+        "it": "T-shirt",
+        "en": "Tee"
+      },
       "description": {
         "it": "Nera. “From Nothing To Something” in corsivo rosso, da una spalla all’altra.",
         "en": "Black. “From Nothing To Something” in red script, shoulder to shoulder."
@@ -39,21 +64,45 @@
       "price": 25.96,
       "compareAtPrice": 34.96,
       "variants": [
-        { "size": "S", "shopifyVariantId": null, "available": true },
-        { "size": "M", "shopifyVariantId": null, "available": true },
-        { "size": "L", "shopifyVariantId": null, "available": true },
-        { "size": "XL", "shopifyVariantId": null, "available": true }
+        {
+          "size": "S",
+          "shopifyVariantId": null,
+          "available": true
+        },
+        {
+          "size": "M",
+          "shopifyVariantId": null,
+          "available": true
+        },
+        {
+          "size": "L",
+          "shopifyVariantId": null,
+          "available": true
+        },
+        {
+          "size": "XL",
+          "shopifyVariantId": null,
+          "available": true
+        }
       ],
-      "images": ["images/products/grordt-tee-1.webp"]
+      "images": [
+        "images/products/grordt-tee-1.webp"
+      ]
     },
     {
       "slug": "camo-dreamer-hat",
-      "shopify": { "productId": null, "handle": null },
+      "shopify": {
+        "productId": null,
+        "handle": null
+      },
       "name": {
         "it": "Cappello “Camo Dreamer”",
         "en": "“Camo Dreamer” Hat"
       },
-      "category": { "it": "Cappello", "en": "Hat" },
+      "category": {
+        "it": "Cappello",
+        "en": "Hat"
+      },
       "description": {
         "it": "Camo classico, firma Concrete Dreams ricamata davanti.",
         "en": "Classic camo, Concrete Dreams script stitched on the front."
@@ -61,18 +110,30 @@
       "price": 29.96,
       "compareAtPrice": 39.96,
       "variants": [
-        { "size": null, "shopifyVariantId": null, "available": true }
+        {
+          "size": null,
+          "shopifyVariantId": null,
+          "available": true
+        }
       ],
-      "images": ["images/products/camo-dreamer-hat-1.jpg"]
+      "images": [
+        "images/products/camo-dreamer-hat-1.jpg"
+      ]
     },
     {
       "slug": "dreamer-hat-money-on-my-mind",
-      "shopify": { "productId": null, "handle": null },
+      "shopify": {
+        "productId": null,
+        "handle": null
+      },
       "name": {
         "it": "“Dreamer Hat” Money On My Mind",
         "en": "“Dreamer Hat” Money On My Mind"
       },
-      "category": { "it": "Cappello", "en": "Hat" },
+      "category": {
+        "it": "Cappello",
+        "en": "Hat"
+      },
       "description": {
         "it": "Nero, firma bianca davanti. Quello che va con tutto.",
         "en": "Black, white script on the front. The one that goes with everything."
@@ -80,18 +141,30 @@
       "price": 34.96,
       "compareAtPrice": 44.96,
       "variants": [
-        { "size": null, "shopifyVariantId": null, "available": true }
+        {
+          "size": null,
+          "shopifyVariantId": null,
+          "available": true
+        }
       ],
-      "images": ["images/products/dreamer-hat-money-on-my-mind-1.jpg"]
+      "images": [
+        "images/products/dreamer-hat-money-on-my-mind-1.jpg"
+      ]
     },
     {
       "slug": "dreamer-hat-camo-pink",
-      "shopify": { "productId": null, "handle": null },
+      "shopify": {
+        "productId": null,
+        "handle": null
+      },
       "name": {
         "it": "“Dreamer Hat” Camo Pink",
         "en": "“Dreamer Hat” Camo Pink"
       },
-      "category": { "it": "Cappello", "en": "Hat" },
+      "category": {
+        "it": "Cappello",
+        "en": "Hat"
+      },
       "description": {
         "it": "Camo rosa, firma bianca davanti. Non passa inosservato.",
         "en": "Pink camo, white script on the front. Not built to blend in."
@@ -99,18 +172,30 @@
       "price": 34.96,
       "compareAtPrice": 44.96,
       "variants": [
-        { "size": null, "shopifyVariantId": null, "available": true }
+        {
+          "size": null,
+          "shopifyVariantId": null,
+          "available": true
+        }
       ],
-      "images": ["images/products/dreamer-hat-camo-pink-1.jpg"]
+      "images": [
+        "images/products/dreamer-hat-camo-pink-1.jpg"
+      ]
     },
     {
       "slug": "dreamer-hats-bundle",
-      "shopify": { "productId": null, "handle": null },
+      "shopify": {
+        "productId": null,
+        "handle": null
+      },
       "name": {
         "it": "Bundle “Dreamer Hats”",
         "en": "“Dreamer Hats” Bundle"
       },
-      "category": { "it": "Bundle", "en": "Bundle" },
+      "category": {
+        "it": "Bundle",
+        "en": "Bundle"
+      },
       "description": {
         "it": "Tutti e tre: camo, nero e camo rosa.",
         "en": "All three: camo, black and pink camo."
@@ -118,9 +203,15 @@
       "price": 99.88,
       "compareAtPrice": null,
       "variants": [
-        { "size": null, "shopifyVariantId": null, "available": true }
+        {
+          "size": null,
+          "shopifyVariantId": null,
+          "available": true
+        }
       ],
-      "images": ["images/products/dreamer-hats-bundle-1.jpg"]
+      "images": [
+        "images/products/dreamer-hats-bundle-1.jpg"
+      ]
     }
   ]
 }

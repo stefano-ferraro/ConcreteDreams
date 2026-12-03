@@ -6,52 +6,41 @@
   },
   "nav": {
     "label": "Navigazione principale",
-    "wall": "Il muro",
+    "shop": "Shop",
     "about": "Chi siamo",
-    "contact": "Contatti",
     "language": "Lingua",
     "cart": "Carrello"
   },
   "hero": {
-    "kicker": "Dalla strada, per la strada",
-    "line1": "Nessuno",
-    "line2": "può fermare",
-    "line3": "la fame.",
-    "lede": "Tutto quello che abbiamo è attaccato a questo muro. Quando si stacca, è finito.",
-    "cta": "Vedi i pezzi",
-    "posterLabel": "In evidenza"
+    "tagline": "No one can stop the hunger.",
+    "videoLabel": "Il logo Concrete Dreams in cromo"
   },
-  "wall": {
-    "title": "Il muro",
-    "note": "Prezzi tagliati finché dura.",
-    "loadError": "Il muro non si è caricato. Riprova tra un attimo."
+  "shop": {
+    "title": "Tutti i pezzi",
+    "loadError": "I prodotti non si sono caricati. Ricarica la pagina."
   },
   "product": {
-    "sale": "Saldo",
     "size": "Taglia",
     "oneSize": "Taglia unica",
-    "soldOut": "Finito",
+    "soldOut": "Esaurito",
     "add": "Aggiungi al carrello",
     "added": "Aggiunto.",
-    "pickSize": "Prima scegli la taglia.",
+    "pickSize": "Scegli una taglia.",
     "was": "Prima",
     "now": "Ora",
-    "photoSoon": "foto in arrivo"
+    "photoSoon": "Foto in arrivo",
+    "close": "Chiudi"
   },
   "street": {
     "title": "Per strada"
   },
   "about": {
-    "label": "Chi siamo",
-    "title": "Fatto per chi non aspetta il permesso.",
+    "title": "Chi siamo",
     "body1": "Concrete Dreams nasce in strada e ci torna. Non inseguiamo i trend: facciamo la roba che metteremmo noi.",
-    "body2": "Pochi pezzi, fatti bene, venduti senza giri di parole.",
-    "slogan": "Nessuno può fermare la fame."
+    "body2": "Pochi pezzi, fatti bene, venduti senza giri di parole."
   },
   "footer": {
     "label": "Link utili",
-    "shop": "Shop",
-    "help": "Aiuto",
     "contact": "Scrivici",
     "shipping": "Spedizioni",
     "returns": "Resi e rimborsi",
@@ -60,13 +49,13 @@
     "rights": "Tutti i diritti riservati."
   },
   "cart": {
-    "title": "Il tuo carrello",
+    "title": "Carrello",
     "close": "Chiudi il carrello",
-    "empty": "Vuoto. Per ora.",
+    "empty": "Il carrello è vuoto.",
     "size": "Taglia",
     "decrease": "Uno in meno",
     "increase": "Uno in più",
-    "remove": "Togli",
+    "remove": "Rimuovi",
     "total": "Totale",
     "checkout": "Vai al pagamento",
     "checkoutPending": "Il pagamento su questo sito arriva a breve. Per ordinare adesso, passa dallo shop:",
