@@ -117,10 +117,13 @@ Email: if you receive mail at `@concretedreams.it`, **don't touch the MX/TXT rec
 Old links on Instagram, Google and in customers' emails point at Shopify paths on the main domain. Add a `_redirects` file to the repo, using the real handles from step 2:
 
 ```
-# Products → their product view
-/products/paisley-rebellion-bomber-jacket   /#paisley-rebellion-bomber   301
-/products/grordt-t-shirt                    /#grordt-tee                 301
-# …one line per product
+# Products → their product view (real handles from the store)
+/products/senza-titolo-12ago_18-40      /#paisley-rebellion-bomber       301
+/products/grordt-t-shirt                /#grordt-tee                     301
+/products/senza-titolo-8giu_06-09-17    /#camo-dreamer-hat               301
+/products/dreamer-hat-money-slave       /#dreamer-hat-money-on-my-mind   301
+/products/camo-pink-dreamer-hat         /#dreamer-hat-camo-pink          301
+/products/bundle-dreamer-hats           /#dreamer-hats-bundle            301
 /products/*        /#shop                                         301
 /collections/*     /#shop                                         301
 
@@ -132,7 +135,7 @@ Old links on Instagram, Google and in customers' emails point at Shopify paths o
 /checkouts/*       https://shop.concretedreams.it/checkouts/:splat 301
 ```
 
-The handles above are examples: use the real ones from `products.json` on the live store.
+These are the real handles as of 3 December 2026. If a handle changes in Shopify, update it here and in `data/products.json`.
 
 ---
 
@@ -176,7 +179,7 @@ Have someone qualified (accountant or consultant) check the following; this list
 
 **Before the switch**
 - [ ] Current Shopify plan checked; Shopify Payments active
-- [ ] Variant IDs, product IDs and handles filled in `data/products.json`
+- [x] Variant IDs, product IDs and handles filled in `data/products.json` (3 Dec 2026)
 - [ ] Prices and sizes in `products.json` match Shopify exactly
 - [ ] All product photos in `images/products/` (see its README)
 - [ ] English store language enabled and translated in Shopify, including policies and emails
