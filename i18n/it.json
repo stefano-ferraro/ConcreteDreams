@@ -12,11 +12,16 @@
     "cart": "Carrello"
   },
   "hero": {
-    "tagline": "No one can stop the hunger.",
+    "line1": "Nessuno",
+    "line2": "può fermare",
+    "line3": "la fame.",
+    "cta": "Vedi i pezzi",
+    "slogan": "No one can stop the hunger",
     "videoLabel": "Il logo Concrete Dreams in cromo"
   },
   "shop": {
-    "title": "Tutti i pezzi",
+    "title": "Roba di strada",
+    "intro": "Ogni pezzo si porta dietro tre cose: fame, sacrificio, rischio. Il resto è rumore.",
     "loadError": "I prodotti non si sono caricati. Ricarica la pagina."
   },
   "product": {
@@ -36,8 +41,8 @@
   },
   "about": {
     "title": "Chi siamo",
-    "body1": "Concrete Dreams nasce in strada e ci torna. Non inseguiamo i trend: facciamo la roba che metteremmo noi.",
-    "body2": "Pochi pezzi, fatti bene, venduti senza giri di parole."
+    "body1": "Siamo partiti dal marciapiede, convinti che un capo possa raccontare una storia meglio di un post. Ogni pezzo deve dire qualcosa, a chi lo porta e a chi lo vede passare.",
+    "body2": "Niente scorciatoie. Solo fame."
   },
   "footer": {
     "label": "Link utili",
@@ -60,5 +65,15 @@
     "checkout": "Vai al pagamento",
     "checkoutPending": "Il pagamento su questo sito arriva a breve. Per ordinare adesso, passa dallo shop:",
     "shopLink": "concretedreams.it"
+  },
+  "strip": {
+    "drop": "Ultimo drop online",
+    "discount": "15% di sconto se ti iscrivi"
+  },
+  "newsletter": {
+    "title": "Prima degli altri.",
+    "text": "Drop, restock e cose che sui social non arrivano. Iscriviti e hai il 15% di sconto.",
+    "label": "La tua email",
+    "submit": "Iscriviti"
   }
 }

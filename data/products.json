@@ -51,7 +51,7 @@
       },
       "name": {
         "it": "T-shirt “GRorDT”",
-        "en": "“GRorDT” Tee"
+        "en": "“GRorDT” T-shirt"
       },
       "category": {
         "it": "T-shirt",
@@ -97,7 +97,7 @@
       },
       "name": {
         "it": "Cappello “Camo Dreamer”",
-        "en": "“Camo Dreamer” Hat"
+        "en": "“Camo Dreamer” hat"
       },
       "category": {
         "it": "Cappello",
@@ -128,7 +128,7 @@
       },
       "name": {
         "it": "“Dreamer Hat” Money On My Mind",
-        "en": "“Dreamer Hat” Money On My Mind"
+        "en": "“Dreamer Hat” money on my mind"
       },
       "category": {
         "it": "Cappello",
@@ -158,8 +158,8 @@
         "handle": null
       },
       "name": {
-        "it": "“Dreamer Hat” Camo Pink",
-        "en": "“Dreamer Hat” Camo Pink"
+        "it": "Camo Pink “Dreamer Hat”",
+        "en": "Camo Pink “Dreamer Hat”"
       },
       "category": {
         "it": "Cappello",
@@ -190,7 +190,7 @@
       },
       "name": {
         "it": "Bundle “Dreamer Hats”",
-        "en": "“Dreamer Hats” Bundle"
+        "en": "Bundle “Dreamer Hats”"
       },
       "category": {
         "it": "Bundle",

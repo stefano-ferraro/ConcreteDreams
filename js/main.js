@@ -20,8 +20,7 @@ function revealHeroVideo() {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   video.addEventListener('loadeddata', () => {
-    video.hidden = false;
-    document.querySelector('.hero').classList.add('has-video');
+    video.closest('.hero-video').hidden = false;
     if (reduceMotion) video.controls = true;
     else video.play().catch(() => { video.controls = true; });
   }, { once: true });

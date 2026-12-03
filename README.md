@@ -47,6 +47,10 @@ Each product also has its own link, e.g. `https://concretedreams.it/#grordt-tee`
 
 When every variant has its `shopifyVariantId`, the cart's checkout button sends the order straight to the Shopify checkout. Until then it points people to concretedreams.it.
 
+## Newsletter
+
+The "Prima degli altri" form posts to Shopify's own newsletter form at concretedreams.it, so subscribers land in Shopify's customer list with the `newsletter` tag, the same as on the current store. Test it once with a real address before launch: Shopify can show a captcha page for sign-ups coming from another site.
+
 ## Changing text
 
 All interface text lives in `i18n/it.json` and `i18n/en.json`, under the same keys. The two are written separately, not translated word for word.

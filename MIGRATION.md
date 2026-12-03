@@ -189,7 +189,7 @@ Have someone qualified (accountant or consultant) check the following; this list
 
 **Switch day**
 - [ ] `shop.concretedreams.it` CNAME added, SSL active, set as primary in Shopify
-- [ ] `shopUrl` and footer links updated to `shop.`, pushed
+- [ ] `shopUrl`, footer links and the newsletter form's `action` in `index.html` updated to `shop.`, pushed
 - [ ] Apex and `www` pointed at Netlify; HTTPS active on all three hostnames
 - [ ] Old product URLs open the right product
 - [ ] One real order placed and refunded

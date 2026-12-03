@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders:wght@800;900&family=Big+Shoulders+Stencil:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <noscript><style>.is-loading .site { opacity: 1; }</style></noscript>
   <script type="module" src="js/main.js"></script>
@@ -54,28 +54,40 @@
     <main id="top">
       <!-- Hero: the chrome logo video (assets/hero.mp4). Until it exists, the logo lockup fills the space. -->
       <section class="hero" aria-labelledby="heroTitle">
-        <h1 class="visually-hidden" id="heroTitle">Concrete Dreams</h1>
-        <div class="hero__lockup">
-          <div class="logo logo--large">
-            <img class="logo__image" data-src="assets/logo.png" alt="">
-            <span class="logo__fallback" aria-hidden="true">Concrete Dreams</span>
-          </div>
-          <p class="hero__tagline" data-i18n="hero.tagline"></p>
+        <h1 class="hero__title" id="heroTitle">
+          <span data-i18n="hero.line1"></span>
+          <span data-i18n="hero.line2"></span>
+          <span data-i18n="hero.line3"></span>
+        </h1>
+        <a href="#shop" class="hero__cta" data-i18n="hero.cta"></a>
+      </section>
+
+      <!-- The slogan strip: the page's one moving element (stops with reduced motion) -->
+      <div class="slogan-strip" aria-hidden="true">
+        <div class="slogan-strip__track">
+          <span data-i18n="strip.drop"></span><span data-i18n="strip.discount"></span><span data-i18n="hero.slogan"></span>
+          <span data-i18n="strip.drop"></span><span data-i18n="strip.discount"></span><span data-i18n="hero.slogan"></span>
         </div>
-        <video class="hero__video" muted loop playsinline preload="metadata" data-i18n-attr="aria-label:hero.videoLabel" hidden>
+      </div>
+
+      <section class="hero-video" hidden>
+        <video class="hero__video" muted loop playsinline preload="metadata" data-i18n-attr="aria-label:hero.videoLabel">
           <source data-src="assets/hero.mp4" type="video/mp4">
         </video>
       </section>
 
       <section class="shop" id="shop" aria-labelledby="shopTitle">
-        <h2 class="visually-hidden" id="shopTitle" data-i18n="shop.title"></h2>
+        <header class="shop__head">
+          <h2 class="section-title" id="shopTitle" data-i18n="shop.title"></h2>
+          <p class="shop__intro" data-i18n="shop.intro"></p>
+        </header>
         <ul class="shop__grid" id="shopGrid"></ul>
         <p class="shop__error" id="shopError" data-i18n="shop.loadError" hidden></p>
       </section>
 
       <!-- Shown only once at least one photo exists in images/lookbook/ -->
       <section class="street" id="street" aria-labelledby="streetTitle" hidden>
-        <h2 class="street__title" id="streetTitle" data-i18n="street.title"></h2>
+        <h2 class="section-title" id="streetTitle" data-i18n="street.title"></h2>
         <div class="street__strip">
           <img class="street__photo" data-src="images/lookbook/look-1.jpg" alt="">
           <img class="street__photo" data-src="images/lookbook/look-2.jpg" alt="">
@@ -89,8 +101,23 @@
           <p data-i18n="about.body1"></p>
           <p data-i18n="about.body2"></p>
         </div>
+        <p class="about__slogan" data-i18n="hero.slogan"></p>
       </section>
     </main>
+
+    <!-- Posts to Shopify's own newsletter form (customer + "newsletter" tag), the same one the store uses -->
+    <section class="newsletter" aria-labelledby="newsletterTitle">
+      <h2 class="newsletter__title" id="newsletterTitle" data-i18n="newsletter.title"></h2>
+      <p class="newsletter__text" data-i18n="newsletter.text"></p>
+      <form class="newsletter__form" method="post" action="https://concretedreams.it/contact#contact_form">
+        <input type="hidden" name="form_type" value="customer">
+        <input type="hidden" name="utf8" value="✓">
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="visually-hidden" for="newsletterEmail" data-i18n="newsletter.label"></label>
+        <input class="newsletter__input" id="newsletterEmail" type="email" name="contact[email]" autocomplete="email" required data-i18n-attr="placeholder:newsletter.label">
+        <button type="submit" class="newsletter__button" data-i18n="newsletter.submit"></button>
+      </form>
+    </section>
 
     <footer class="footer" id="contact">
       <nav class="footer__links" data-i18n-attr="aria-label:footer.label">
@@ -100,6 +127,7 @@
         <a href="https://concretedreams.it/policies/privacy-policy" data-i18n="footer.privacy"></a>
         <a href="https://concretedreams.it/policies/terms-of-service" data-i18n="footer.terms"></a>
       </nav>
+      <p class="footer__logo">Concrete<br>Dreams</p>
       <p class="footer__legal">© <span id="year"></span> Concrete Dreams. <span data-i18n="footer.rights"></span></p>
     </footer>
   </div>
