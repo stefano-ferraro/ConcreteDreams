@@ -4,25 +4,45 @@ Landing page for Concrete Dreams. Plain HTML, CSS and JavaScript: no build step,
 
 ## Run it locally
 
+The page loads its products and translations with `fetch`, so it needs a local server (opening `index.html` directly won't work):
+
 ```sh
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000.
+- Italian: http://localhost:8000/
+- English: http://localhost:8000/?lang=en
 
 ## Structure
 
 ```
 index.html
-css/main.css          styles
-js/main.js            cart, size picker, scroll and image handling
+css/main.css            all styles
+js/main.js              boot: translations → products → bag
+js/i18n.js              IT/EN switch, text lookup, price formatting
+js/products.js          builds the hero poster and the product wall
+js/bag.js               shopping bag (saved in localStorage)
+data/products.json      every product: names, prices, sizes, availability, photos
+i18n/it.json, en.json   every piece of UI text
+images/products/        product photos (see images/products/README.md)
+images/lookbook/        look-1.jpg, look-2.jpg, look-3.jpg (section appears once one exists)
 assets/favicon.svg
-images/hero/          hero.jpg (full-screen background, 1920×1080 or larger)
-images/products/      <slug>-1.webp, <slug>-2.webp … (3:4 portrait, 1200×1600)
-images/lookbook/      look-1.jpg (large portrait), look-2.jpg, look-3.jpg
+MIGRATION.md            plan for moving off the Shopify storefront
 ```
 
-## Photos
+## Changing products
 
-Put a file in the right folder with the exact name above and it shows up on its own.
-If a file is missing, the page shows a styled text placeholder instead.
+Edit `data/products.json`. Each product has:
+
+- `slug`: used for the photo file names
+- `name`, `category`, `description`: `{ "it": "…", "en": "…" }`
+- `price` and `compareAtPrice`: numbers in EUR; a sale badge shows when `compareAtPrice` is higher
+- `variants`: one per size (`"size": null` for one-size items), with `available` and `shopifyVariantId`
+- `images`: photo paths
+- `featured: true`: the product shown on the hero poster
+
+When every variant has its `shopifyVariantId`, the bag's checkout button sends the order straight to the Shopify checkout. Until then it points people to concretedreams.it.
+
+## Changing text
+
+All interface text lives in `i18n/it.json` and `i18n/en.json`, under the same keys. The two are written separately, not translated word for word.

@@ -1,331 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it" class="is-loading">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Concrete Dreams</title>
-  <meta name="description" content="No one can stop the hunger. Concrete Dreams — from the streets to the streets.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Italian defaults for crawlers without JS; js/i18n.js rewrites these per language -->
+  <title>Concrete Dreams — Nessuno può fermare la fame</title>
+  <meta name="description" content="Concrete Dreams: streetwear dalla strada, per la strada. Bomber, t-shirt e cappelli Dreamer.">
+  <link rel="canonical" href="https://concretedreams.it/">
+  <link rel="alternate" hreflang="it" href="https://concretedreams.it/">
+  <link rel="alternate" hreflang="en" href="https://concretedreams.it/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://concretedreams.it/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Concrete Dreams">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:image" content="https://concretedreams.it/images/products/paisley-rebellion-bomber-1.webp">
+
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders:wght@800;900&family=Big+Shoulders+Stencil:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
+  <noscript><style>.is-loading .site { opacity: 1; }</style></noscript>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
 
-  <!-- ══ NAVIGATION ══ -->
-  <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a href="#hero" class="nav__logo">Concrete Dreams</a>
-      <nav class="nav__links" aria-label="Main navigation">
-        <a href="#drop">Collections</a>
-        <a href="#about">About Us</a>
-        <a href="#contact">Contact</a>
+  <div class="site">
+    <header class="masthead">
+      <a href="#top" class="masthead__logo">Concrete<br>Dreams</a>
+
+      <nav class="masthead__nav" data-i18n-attr="aria-label:nav.label">
+        <a href="#wall" data-i18n="nav.wall"></a>
+        <a href="#about" data-i18n="nav.about"></a>
+        <a href="#contact" data-i18n="nav.contact"></a>
       </nav>
-      <div class="nav__utils">
-        <button class="nav__lang" id="langToggle" aria-label="Switch language">EN</button>
-        <button class="nav__search-btn" aria-label="Search">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.4-4.4"/></svg>
+
+      <div class="masthead__tools">
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:nav.language">
+          <button type="button" class="lang-switch__option" data-lang="it" lang="it">IT</button>
+          <button type="button" class="lang-switch__option" data-lang="en" lang="en">EN</button>
+        </div>
+        <button type="button" class="bag-button" id="bagButton" aria-controls="bag" aria-expanded="false">
+          <span data-i18n="nav.bag"></span>
+          <span class="bag-button__count" id="bagCount">0</span>
         </button>
-        <button class="nav__cart-btn" id="cartBtn" aria-label="Open cart">
-          Cart <span class="nav__count" id="cartCount">0</span>
-        </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- ══ HERO ══ -->
-  <!--
-    HERO IMAGE: place any photo at images/hero/hero.jpg
-    Portrait or landscape work — a dark overlay is applied automatically.
-    Remove the src to show the plain dark background.
-  -->
-  <section class="hero" id="hero">
-    <img class="hero__bg" src="images/hero/hero.jpg" alt="" aria-hidden="true">
-    <div class="hero__overlay" aria-hidden="true"></div>
-
-    <div class="hero__inner">
-      <div class="hero__eyebrow">
-        <span class="hero__badge">SS25</span>
-        <span class="hero__rule" aria-hidden="true"></span>
-        <span class="hero__badge">Milano</span>
-      </div>
-
-      <h1 class="hero__headline">
-        <em class="hero__hl-script">Concrete Dreams</em>
-        <span class="hero__hl-block">No one</span>
-        <span class="hero__hl-block">can stop</span>
-        <span class="hero__hl-block hero__hl-block--accent">the hunger.</span>
-      </h1>
-
-      <div class="hero__footer">
-        <a href="#drop" class="btn btn--ghost-white">Explore the Drop</a>
-        <p class="hero__sub">From the streets to the streets</p>
-      </div>
-    </div>
-
-    <div class="hero__scroll" aria-hidden="true">
-      <span class="hero__scroll-line"></span>
-      <span class="hero__scroll-label">Scroll</span>
-    </div>
-  </section>
-
-  <!-- ══ TICKER ══ -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track" id="tickerTrack">
-      <span>No one can stop the hunger</span>
-      <span class="ticker__dot">·</span>
-      <span>Concrete Dreams</span>
-      <span class="ticker__dot">·</span>
-      <span>SS25</span>
-      <span class="ticker__dot">·</span>
-      <span>From the streets to the streets</span>
-      <span class="ticker__dot">·</span>
-      <span>No one can stop the hunger</span>
-      <span class="ticker__dot">·</span>
-      <span>Concrete Dreams</span>
-      <span class="ticker__dot">·</span>
-      <span>SS25</span>
-      <span class="ticker__dot">·</span>
-      <span>From the streets to the streets</span>
-      <span class="ticker__dot">·</span>
-    </div>
-  </div>
-
-  <!-- ══ THE DROP ══ -->
-  <section class="drop" id="drop">
-    <div class="drop__header">
-      <p class="eyebrow">— The Drop</p>
-      <h2 class="drop__title">SS25 Collection</h2>
-    </div>
-
-    <!-- ── Product 01 : Paisley Rebellion Bomber — image left ── -->
-    <!--
-      PRODUCT IMAGE: images/products/paisley-rebellion-bomber-1.webp
-      Portrait ratio (3:4). The placeholder text shows when the file is missing.
-    -->
-    <article class="product product--img-left" id="product-bomber" data-product="paisley-rebellion-bomber" data-price="109.96">
-      <div class="product__media">
-        <img
-          class="product__photo"
-          src="images/products/paisley-rebellion-bomber-1.webp"
-          alt="Paisley Rebellion Bomber jacket"
-        >
-        <div class="product__ph" aria-hidden="true">
-          <span>Paisley<br>Rebellion</span>
-        </div>
-        <div class="product__num" aria-hidden="true">01</div>
-        <ul class="product__badges">
-          <li class="badge badge--orange">Last Drop</li>
-        </ul>
-      </div>
-
-      <div class="product__body">
-        <p class="eyebrow">Outerwear</p>
-        <h3 class="product__name">Paisley<br>Rebellion<br>Bomber</h3>
-        <div class="product__price">
-          <s class="price-old">€159.96</s>
-          <span class="price-now">€109.96</span>
+    <main id="top">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero__words">
+          <p class="hero__kicker" data-i18n="hero.kicker"></p>
+          <h1 class="hero__title" id="heroTitle">
+            <span data-i18n="hero.line1"></span>
+            <span data-i18n="hero.line2"></span>
+            <span class="hero__title-hit" data-i18n="hero.line3"></span>
+          </h1>
+          <p class="hero__lede" data-i18n="hero.lede"></p>
+          <a href="#wall" class="hero__cta"><span data-i18n="hero.cta"></span> <span aria-hidden="true">↓</span></a>
         </div>
 
-        <div class="product__sizes">
-          <p class="sizes__label">Size</p>
-          <div class="sizes__row">
-            <button class="sz" data-size="S">S</button>
-            <button class="sz" data-size="M">M</button>
-            <button class="sz" data-size="L">L</button>
-          </div>
+        <!-- Filled by js/products.js with the product marked "featured" in data/products.json -->
+        <a class="hero__poster" id="heroPoster" href="#wall" hidden>
+          <span class="hero__poster-label" data-i18n="hero.posterLabel"></span>
+          <span class="hero__poster-frame">
+            <img class="hero__poster-photo" alt="" width="1200" height="1600">
+          </span>
+          <span class="hero__poster-name"></span>
+          <span class="price-tag hero__poster-price"></span>
+        </a>
+      </section>
+
+      <section class="wall" id="wall" aria-labelledby="wallTitle">
+        <header class="wall__head">
+          <h2 class="wall__title" id="wallTitle" data-i18n="wall.title"></h2>
+          <p class="wall__note" data-i18n="wall.note"></p>
+        </header>
+        <div class="wall__grid" id="wallGrid"></div>
+        <p class="wall__error" id="wallError" data-i18n="wall.loadError" hidden></p>
+      </section>
+
+      <!-- Shown only once at least one photo exists in images/lookbook/ -->
+      <section class="street" id="street" aria-labelledby="streetTitle" hidden>
+        <h2 class="street__title" id="streetTitle" data-i18n="street.title"></h2>
+        <div class="street__strip">
+          <img class="street__photo" data-src="images/lookbook/look-1.jpg" alt="" loading="lazy">
+          <img class="street__photo" data-src="images/lookbook/look-2.jpg" alt="" loading="lazy">
+          <img class="street__photo" data-src="images/lookbook/look-3.jpg" alt="" loading="lazy">
         </div>
+      </section>
 
-        <div class="product__actions">
-          <button class="btn btn--dark btn--full add-to-cart">Add to Cart</button>
+      <section class="about" id="about" aria-labelledby="aboutTitle">
+        <p class="about__label" data-i18n="about.label"></p>
+        <h2 class="about__title" id="aboutTitle" data-i18n="about.title"></h2>
+        <div class="about__text">
+          <p data-i18n="about.body1"></p>
+          <p data-i18n="about.body2"></p>
         </div>
-      </div>
-    </article>
+        <p class="about__slogan" data-i18n="about.slogan"></p>
+      </section>
+    </main>
 
-    <!-- ── Product 02 : GRorDT Tee — image right ── -->
-    <!--
-      PRODUCT IMAGE: images/products/grordt-tee-1.webp
-      Portrait ratio (3:4). The placeholder text shows when the file is missing.
-    -->
-    <article class="product product--img-right" id="product-tee" data-product="grordt-tee" data-price="49.96">
-      <div class="product__body">
-        <p class="eyebrow">Tops</p>
-        <h3 class="product__name">GRorDT<br>Tee</h3>
-        <div class="product__price">
-          <span class="price-now">€49.96</span>
-        </div>
-
-        <div class="product__sizes">
-          <p class="sizes__label">Size</p>
-          <div class="sizes__row">
-            <button class="sz" data-size="S">S</button>
-            <button class="sz" data-size="M">M</button>
-            <button class="sz" data-size="L">L</button>
-            <button class="sz" data-size="XL">XL</button>
-          </div>
-        </div>
-
-        <div class="product__actions">
-          <button class="btn btn--dark btn--full add-to-cart">Add to Cart</button>
-        </div>
-      </div>
-
-      <div class="product__media">
-        <img
-          class="product__photo"
-          src="images/products/grordt-tee-1.webp"
-          alt="GRorDT Tee"
-        >
-        <div class="product__ph product__ph--light" aria-hidden="true">
-          <span>GRorDT</span>
-        </div>
-        <div class="product__num" aria-hidden="true">02</div>
-        <ul class="product__badges">
-          <li class="badge">Best Seller</li>
-        </ul>
-      </div>
-    </article>
-  </section>
-
-  <!-- ══ LOOKBOOK STRIP ══ -->
-  <!--
-    LOOKBOOK IMAGES:
-      images/lookbook/look-1.jpg  (large left panel — portrait works best)
-      images/lookbook/look-2.jpg  (top right)
-      images/lookbook/look-3.jpg  (bottom right)
-    Drop the files in and they appear automatically.
-  -->
-  <section class="lookbook">
-    <div class="lookbook__header">
-      <p class="eyebrow">— Lookbook</p>
-      <h2 class="lookbook__title">SS25</h2>
-    </div>
-
-    <div class="lookbook__grid">
-      <div class="lookbook__cell lookbook__cell--main">
-        <img class="lookbook__img" src="images/lookbook/look-1.jpg" alt="Lookbook photo 1">
-        <div class="lookbook__ph" aria-hidden="true">01</div>
-      </div>
-      <div class="lookbook__cell">
-        <img class="lookbook__img" src="images/lookbook/look-2.jpg" alt="Lookbook photo 2">
-        <div class="lookbook__ph" aria-hidden="true">02</div>
-      </div>
-      <div class="lookbook__cell">
-        <img class="lookbook__img" src="images/lookbook/look-3.jpg" alt="Lookbook photo 3">
-        <div class="lookbook__ph" aria-hidden="true">03</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ ABOUT ══ -->
-  <section class="about" id="about">
-    <div class="about__inner">
-      <div class="about__left">
-        <p class="eyebrow eyebrow--dim">— About</p>
-        <blockquote class="about__quote">Who<br>we are.</blockquote>
-      </div>
-      <div class="about__right">
-        <h2 class="about__title">Concrete Dreams</h2>
-        <p class="about__body">
-          A streetwear brand shaped by the raw energy of urban life.
-          Every piece carries the texture of the streets — rough, real, and uncompromising.
-        </p>
-        <p class="about__body">
-          We don't follow trends. We follow the hunger.
-        </p>
-        <p class="about__slogan">NO ONE CAN STOP THE HUNGER.</p>
-        <a href="#contact" class="btn btn--outline-light">Get in Touch</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ NEWSLETTER ══ -->
-  <section class="newsletter" id="newsletter">
-    <div class="newsletter__inner">
-      <p class="eyebrow">— Inner Circle</p>
-      <h2 class="newsletter__title">Join our<br>inner circle.</h2>
-      <p class="newsletter__sub">Exclusive updates, straight to your e-mail.</p>
-      <form class="newsletter__form" id="newsletterForm" novalidate>
-        <div class="newsletter__field">
-          <input
-            type="email"
-            id="newsletterEmail"
-            class="newsletter__input"
-            placeholder="your@email.com"
-            required
-            autocomplete="email"
-          >
-          <button type="submit" class="btn btn--orange">Subscribe</button>
-        </div>
-        <p class="newsletter__msg" id="newsletterMsg" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ══ FOOTER ══ -->
-  <footer class="footer" id="contact">
-    <div class="footer__top">
+    <footer class="footer" id="contact">
       <p class="footer__logo">Concrete<br>Dreams</p>
-      <nav class="footer__cols" aria-label="Footer navigation">
-        <div class="footer__col">
-          <p class="footer__col-head">Shop</p>
+      <nav class="footer__links" data-i18n-attr="aria-label:footer.label">
+        <div>
+          <p class="footer__head" data-i18n="footer.shop"></p>
           <ul>
-            <li><a href="#drop">Collections</a></li>
-            <li><a href="#drop">New Arrivals</a></li>
-            <li><a href="#drop">Bestsellers</a></li>
+            <li><a href="#wall" data-i18n="nav.wall"></a></li>
+            <li><a href="#about" data-i18n="nav.about"></a></li>
           </ul>
         </div>
-        <div class="footer__col">
-          <p class="footer__col-head">Info</p>
+        <div>
+          <p class="footer__head" data-i18n="footer.help"></p>
           <ul>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <p class="footer__col-head">Legal</p>
-          <ul>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Refund Policy</a></li>
-            <li><a href="#">Terms of Service</a></li>
+            <li><a href="https://concretedreams.it/pages/contact" data-i18n="footer.contact"></a></li>
+            <li><a href="https://concretedreams.it/policies/shipping-policy" data-i18n="footer.shipping"></a></li>
+            <li><a href="https://concretedreams.it/policies/refund-policy" data-i18n="footer.returns"></a></li>
+            <li><a href="https://concretedreams.it/policies/privacy-policy" data-i18n="footer.privacy"></a></li>
+            <li><a href="https://concretedreams.it/policies/terms-of-service" data-i18n="footer.terms"></a></li>
           </ul>
         </div>
       </nav>
-    </div>
-    <div class="footer__bottom">
-      <p class="footer__copy">© 2025 Concrete Dreams. All rights reserved.</p>
-      <ul class="footer__pay" aria-label="Accepted payment methods">
-        <li>Visa</li>
-        <li>Mastercard</li>
-        <li>PayPal</li>
-        <li>Apple Pay</li>
-        <li>Amex</li>
-      </ul>
-    </div>
-  </footer>
-
-  <!-- ══ CART DRAWER ══ -->
-  <div class="cart-drawer" id="cartDrawer" aria-hidden="true" role="dialog" aria-label="Shopping cart">
-    <div class="cart-drawer__backdrop" id="cartBackdrop"></div>
-    <div class="cart-drawer__panel">
-      <div class="cart-drawer__head">
-        <h2 class="cart-drawer__title">Your Cart</h2>
-        <button class="cart-drawer__close" id="cartClose" aria-label="Close cart">✕</button>
-      </div>
-      <div class="cart-drawer__body" id="cartBody">
-        <p class="cart-drawer__empty">Your cart is empty.</p>
-      </div>
-      <div class="cart-drawer__foot" id="cartFoot" hidden>
-        <div class="cart-drawer__total">
-          <span>Total</span>
-          <span id="cartTotal">€0.00</span>
-        </div>
-        <a href="#" class="btn btn--dark btn--full">Checkout</a>
-      </div>
-    </div>
+      <p class="footer__legal">© <span id="year"></span> Concrete Dreams. <span data-i18n="footer.rights"></span></p>
+    </footer>
   </div>
 
-  <script src="js/main.js"></script>
+  <aside class="bag" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+    <div class="bag__backdrop" data-bag-close></div>
+    <div class="bag__panel">
+      <header class="bag__head">
+        <h2 class="bag__title" id="bagTitle" data-i18n="cart.title"></h2>
+        <button type="button" class="bag__close" data-bag-close data-i18n-attr="aria-label:cart.close">✕</button>
+      </header>
+      <p class="bag__empty" id="bagEmpty" data-i18n="cart.empty"></p>
+      <ul class="bag__lines" id="bagLines"></ul>
+      <footer class="bag__foot" id="bagFoot" hidden>
+        <p class="bag__total"><span data-i18n="cart.total"></span> <strong id="bagTotal"></strong></p>
+        <a class="bag__checkout" id="bagCheckout" data-i18n="cart.checkout"></a>
+        <p class="bag__pending" id="bagPending" hidden>
+          <span data-i18n="cart.checkoutPending"></span>
+          <a href="https://concretedreams.it" data-i18n="cart.shopLink"></a>
+        </p>
+      </footer>
+    </div>
+  </aside>
+
+  <template id="posterTemplate">
+    <article class="poster">
+      <div class="poster__media">
+        <img class="poster__photo" alt="" width="1200" height="1600" loading="lazy">
+        <p class="poster__placeholder" aria-hidden="true">
+          <span class="poster__placeholder-name"></span>
+          <span class="poster__placeholder-note"></span>
+        </p>
+        <span class="poster__number" aria-hidden="true"></span>
+        <span class="poster__badge"></span>
+      </div>
+      <div class="poster__body">
+        <p class="poster__category"></p>
+        <h3 class="poster__name"></h3>
+        <p class="poster__description"></p>
+        <p class="poster__price">
+          <s class="poster__price-was"><span class="visually-hidden poster__price-was-label"></span> <span class="poster__price-was-value"></span></s>
+          <span class="price-tag"><span class="visually-hidden poster__price-now-label"></span> <span class="poster__price-now-value"></span></span>
+        </p>
+        <form class="poster__form" novalidate>
+          <fieldset class="sizes">
+            <legend class="sizes__legend"></legend>
+            <div class="sizes__options"></div>
+          </fieldset>
+          <p class="poster__error" role="alert"></p>
+          <button type="submit" class="poster__add"></button>
+        </form>
+      </div>
+    </article>
+  </template>
+
 </body>
 </html>
