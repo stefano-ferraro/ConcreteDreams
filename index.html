@@ -41,9 +41,9 @@
           <button type="button" class="lang-switch__option" data-lang="it" lang="it">IT</button>
           <button type="button" class="lang-switch__option" data-lang="en" lang="en">EN</button>
         </div>
-        <button type="button" class="bag-button" id="bagButton" aria-controls="bag" aria-expanded="false">
-          <span data-i18n="nav.bag"></span>
-          <span class="bag-button__count" id="bagCount">0</span>
+        <button type="button" class="cart-button" id="cartButton" aria-controls="cart" aria-expanded="false">
+          <span data-i18n="nav.cart"></span>
+          <span class="cart-button__count" id="cartCount">0</span>
         </button>
       </div>
     </header>
@@ -127,19 +127,19 @@
     </footer>
   </div>
 
-  <aside class="bag" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
-    <div class="bag__backdrop" data-bag-close></div>
-    <div class="bag__panel">
-      <header class="bag__head">
-        <h2 class="bag__title" id="bagTitle" data-i18n="cart.title"></h2>
-        <button type="button" class="bag__close" data-bag-close data-i18n-attr="aria-label:cart.close">✕</button>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="cart__backdrop" data-cart-close></div>
+    <div class="cart__panel">
+      <header class="cart__head">
+        <h2 class="cart__title" id="cartTitle" data-i18n="cart.title"></h2>
+        <button type="button" class="cart__close" data-cart-close data-i18n-attr="aria-label:cart.close">✕</button>
       </header>
-      <p class="bag__empty" id="bagEmpty" data-i18n="cart.empty"></p>
-      <ul class="bag__lines" id="bagLines"></ul>
-      <footer class="bag__foot" id="bagFoot" hidden>
-        <p class="bag__total"><span data-i18n="cart.total"></span> <strong id="bagTotal"></strong></p>
-        <a class="bag__checkout" id="bagCheckout" data-i18n="cart.checkout"></a>
-        <p class="bag__pending" id="bagPending" hidden>
+      <p class="cart__empty" id="cartEmpty" data-i18n="cart.empty"></p>
+      <ul class="cart__lines" id="cartLines"></ul>
+      <footer class="cart__foot" id="cartFoot" hidden>
+        <p class="cart__total"><span data-i18n="cart.total"></span> <strong id="cartTotal"></strong></p>
+        <a class="cart__checkout" id="cartCheckout" data-i18n="cart.checkout"></a>
+        <p class="cart__pending" id="cartPending" hidden>
           <span data-i18n="cart.checkoutPending"></span>
           <a href="https://concretedreams.it" data-i18n="cart.shopLink"></a>
         </p>

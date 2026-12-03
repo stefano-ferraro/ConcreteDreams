@@ -10,7 +10,7 @@
     "about": "Chi siamo",
     "contact": "Contatti",
     "language": "Lingua",
-    "bag": "Borsa"
+    "cart": "Carrello"
   },
   "hero": {
     "kicker": "Dalla strada, per la strada",
@@ -18,7 +18,7 @@
     "line2": "può fermare",
     "line3": "la fame.",
     "lede": "Tutto quello che abbiamo è attaccato a questo muro. Quando si stacca, è finito.",
-    "cta": "Vai al muro",
+    "cta": "Vedi i pezzi",
     "posterLabel": "In evidenza"
   },
   "wall": {
@@ -31,8 +31,8 @@
     "size": "Taglia",
     "oneSize": "Taglia unica",
     "soldOut": "Finito",
-    "add": "Mettilo in borsa",
-    "added": "Preso.",
+    "add": "Aggiungi al carrello",
+    "added": "Aggiunto.",
     "pickSize": "Prima scegli la taglia.",
     "was": "Prima",
     "now": "Ora",
@@ -60,9 +60,9 @@
     "rights": "Tutti i diritti riservati."
   },
   "cart": {
-    "title": "La tua borsa",
-    "close": "Chiudi la borsa",
-    "empty": "Vuota. Per ora.",
+    "title": "Il tuo carrello",
+    "close": "Chiudi il carrello",
+    "empty": "Vuoto. Per ora.",
     "size": "Taglia",
     "decrease": "Uno in meno",
     "increase": "Uno in più",

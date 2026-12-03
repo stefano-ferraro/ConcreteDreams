@@ -39,7 +39,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-body.has-open-bag { overflow: hidden; }
+body.has-open-cart { overflow: hidden; }
 
 img { display: block; max-width: 100%; }
 ul { list-style: none; }
@@ -129,22 +129,22 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .lang-switch__option[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .lang-switch__option[aria-pressed="false"]:hover { background: var(--orange); }
 
-.bag-button {
+.cart-button {
   display: flex; align-items: center; gap: 8px;
   font-family: var(--display);
   font-weight: 800;
   font-size: 17px;
   text-transform: uppercase;
 }
-.bag-button__count {
+.cart-button__count {
   min-width: 26px; padding: 2px 6px;
   font-family: var(--stencil);
   text-align: center;
   background: var(--orange);
   transform: rotate(4deg);
 }
-.bag-button__count.is-empty { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); }
-.bag-button__count.is-bumped { animation: bump .4s ease; }
+.cart-button__count.is-empty { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); }
+.cart-button__count.is-bumped { animation: bump .4s ease; }
 @keyframes bump { 40% { transform: rotate(-6deg) scale(1.25); } }
 
 /* ── Hero ─────────────────────────────────────────────── */
@@ -560,16 +560,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-top: 1px solid rgba(248, 245, 240, .2);
 }
 
-/* ── Bag drawer ───────────────────────────────────────── */
+/* ── Cart drawer ───────────────────────────────────────── */
 
-.bag { position: fixed; inset: 0; z-index: 50; }
-.bag__backdrop {
+.cart { position: fixed; inset: 0; z-index: 50; }
+.cart__backdrop {
   position: absolute; inset: 0;
   background: rgba(13, 13, 13, .55);
   opacity: 0;
   transition: opacity .3s;
 }
-.bag__panel {
+.cart__panel {
   position: absolute; top: 0; right: 0; bottom: 0;
   display: flex; flex-direction: column;
   width: min(440px, 100%);
@@ -578,41 +578,41 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transform: translateX(100%);
   transition: transform .35s cubic-bezier(.2, .8, .2, 1);
 }
-.bag.is-open .bag__backdrop { opacity: 1; }
-.bag.is-open .bag__panel { transform: none; }
+.cart.is-open .cart__backdrop { opacity: 1; }
+.cart.is-open .cart__panel { transform: none; }
 
-.bag__head {
+.cart__head {
   display: flex; justify-content: space-between; align-items: center;
   padding: 18px 22px;
   border-bottom: 3px solid var(--ink);
 }
-.bag__title { font-family: var(--display); font-weight: 900; font-size: 30px; text-transform: uppercase; }
-.bag__close { width: 40px; height: 40px; font-size: 20px; }
-.bag__close:hover { background: var(--orange); }
+.cart__title { font-family: var(--display); font-weight: 900; font-size: 30px; text-transform: uppercase; }
+.cart__close { width: 40px; height: 40px; font-size: 20px; }
+.cart__close:hover { background: var(--orange); }
 
-.bag__empty { padding: 28px 22px; font-family: var(--display); font-weight: 800; font-size: 24px; text-transform: uppercase; }
-.bag__lines { flex: 1; overflow-y: auto; padding: 0 22px; }
+.cart__empty { padding: 28px 22px; font-family: var(--display); font-weight: 800; font-size: 24px; text-transform: uppercase; }
+.cart__lines { flex: 1; overflow-y: auto; padding: 0 22px; }
 
-.bag-line {
+.cart-line {
   display: grid; grid-template-columns: 72px 1fr auto; gap: 14px;
   padding: 18px 0;
   border-bottom: 1px dashed rgba(13, 13, 13, .3);
 }
-.bag-line__thumb { width: 72px; height: 96px; object-fit: cover; background: var(--paper-2); mix-blend-mode: multiply; }
-.bag-line__thumb.is-missing { visibility: hidden; }
-.bag-line__name { font-family: var(--display); font-weight: 900; font-size: 19px; line-height: 1; text-transform: uppercase; }
-.bag-line__meta { margin-top: 4px; font-size: 13px; color: var(--muted); }
-.bag-line__qty { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 600; }
-.bag-line__step { width: 30px; height: 30px; font-size: 18px; border: 2px solid var(--ink); }
-.bag-line__step:hover { background: var(--orange); }
-.bag-line__side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
-.bag-line__price { font-weight: 600; }
-.bag-line__remove { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
-.bag-line__remove:hover { color: var(--muted); }
+.cart-line__thumb { width: 72px; height: 96px; object-fit: cover; background: var(--paper-2); mix-blend-mode: multiply; }
+.cart-line__thumb.is-missing { visibility: hidden; }
+.cart-line__name { font-family: var(--display); font-weight: 900; font-size: 19px; line-height: 1; text-transform: uppercase; }
+.cart-line__meta { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.cart-line__qty { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 600; }
+.cart-line__step { width: 30px; height: 30px; font-size: 18px; border: 2px solid var(--ink); }
+.cart-line__step:hover { background: var(--orange); }
+.cart-line__side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
+.cart-line__price { font-weight: 600; }
+.cart-line__remove { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.cart-line__remove:hover { color: var(--muted); }
 
-.bag__foot { padding: 18px 22px 24px; border-top: 3px solid var(--ink); }
-.bag__total { display: flex; justify-content: space-between; font-family: var(--display); font-weight: 900; font-size: 24px; text-transform: uppercase; }
-.bag__checkout {
+.cart__foot { padding: 18px 22px 24px; border-top: 3px solid var(--ink); }
+.cart__total { display: flex; justify-content: space-between; font-family: var(--display); font-weight: 900; font-size: 24px; text-transform: uppercase; }
+.cart__checkout {
   display: block;
   margin-top: 14px;
   padding: 15px;
@@ -625,9 +625,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--paper);
   background: var(--ink);
 }
-.bag__checkout:hover { color: var(--ink); background: var(--orange); }
-.bag__pending { margin-top: 14px; font-size: 14px; }
-.bag__pending a { font-weight: 600; }
+.cart__checkout:hover { color: var(--ink); background: var(--orange); }
+.cart__pending { margin-top: 14px; font-size: 14px; }
+.cart__pending a { font-weight: 600; }
 
 /* ── Smaller screens ──────────────────────────────────── */
 

@@ -1,8 +1,8 @@
-/* Concrete Dreams — boot: translations first, then products and the bag. */
+/* Concrete Dreams — boot: translations first, then products and the cart. */
 
 import { initI18n } from './i18n.js';
 import { loadCatalog, renderStorefront, showPhotoWhenReady } from './products.js';
-import { initBag, addToBag } from './bag.js';
+import { initCart, addToCart } from './cart.js';
 
 function revealStreetPhotos() {
   const section = document.getElementById('street');
@@ -22,8 +22,8 @@ async function boot() {
 
   try {
     const catalog = await loadCatalog();
-    initBag(catalog);
-    renderStorefront({ onAdd: addToBag });
+    initCart(catalog);
+    renderStorefront({ onAdd: addToCart });
   } catch (error) {
     console.error('[catalog]', error);
     document.getElementById('wallError').hidden = false;

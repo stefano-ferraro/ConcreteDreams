@@ -18,10 +18,10 @@ python3 -m http.server 8000
 ```
 index.html
 css/main.css            all styles
-js/main.js              boot: translations → products → bag
+js/main.js              boot: translations → products → cart
 js/i18n.js              IT/EN switch, text lookup, price formatting
 js/products.js          builds the hero poster and the product wall
-js/bag.js               shopping bag (saved in localStorage)
+js/cart.js              shopping cart (saved in localStorage)
 data/products.json      every product: names, prices, sizes, availability, photos
 i18n/it.json, en.json   every piece of UI text
 images/products/        product photos (see images/products/README.md)
@@ -41,7 +41,7 @@ Edit `data/products.json`. Each product has:
 - `images`: photo paths
 - `featured: true`: the product shown on the hero poster
 
-When every variant has its `shopifyVariantId`, the bag's checkout button sends the order straight to the Shopify checkout. Until then it points people to concretedreams.it.
+When every variant has its `shopifyVariantId`, the cart's checkout button sends the order straight to the Shopify checkout. Until then it points people to concretedreams.it.
 
 ## Changing text
 

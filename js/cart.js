@@ -1,10 +1,10 @@
-/* The shopping bag: kept in localStorage, prices always read from the
+/* The shopping cart: kept in localStorage, prices always read from the
    product data so a price change never leaves a stale total behind. */
 
 import { t, localized, formatPrice, onLanguageChange } from './i18n.js';
 import { findProduct } from './products.js';
 
-const STORAGE_KEY = 'cd-bag';
+const STORAGE_KEY = 'cd-cart';
 
 let lines = [];          // [{ slug, size, qty }]
 let shopUrl = '';
@@ -56,10 +56,10 @@ function renderLine(line, index) {
   const name = localized(product.name);
 
   const item = document.createElement('li');
-  item.className = 'bag-line';
+  item.className = 'cart-line';
 
   const thumb = document.createElement('img');
-  thumb.className = 'bag-line__thumb';
+  thumb.className = 'cart-line__thumb';
   thumb.alt = '';
   thumb.width = 72;
   thumb.height = 96;
@@ -67,37 +67,37 @@ function renderLine(line, index) {
   thumb.src = product.images?.[0] ?? '';
 
   const info = document.createElement('div');
-  info.className = 'bag-line__info';
+  info.className = 'cart-line__info';
 
   const title = document.createElement('p');
-  title.className = 'bag-line__name';
+  title.className = 'cart-line__name';
   title.textContent = name;
 
   const meta = document.createElement('p');
-  meta.className = 'bag-line__meta';
+  meta.className = 'cart-line__meta';
   meta.textContent = `${t('cart.size')}: ${line.size ?? t('product.oneSize')}`;
 
   const qty = document.createElement('div');
-  qty.className = 'bag-line__qty';
+  qty.className = 'cart-line__qty';
   const count = document.createElement('span');
   count.textContent = line.qty;
   count.setAttribute('aria-live', 'polite');
   qty.append(
-    iconButton(`${t('cart.decrease')}: ${name}`, '−', () => changeQty(index, -1), 'bag-line__step'),
+    iconButton(`${t('cart.decrease')}: ${name}`, '−', () => changeQty(index, -1), 'cart-line__step'),
     count,
-    iconButton(`${t('cart.increase')}: ${name}`, '+', () => changeQty(index, 1), 'bag-line__step'),
+    iconButton(`${t('cart.increase')}: ${name}`, '+', () => changeQty(index, 1), 'cart-line__step'),
   );
 
   info.append(title, meta, qty);
 
   const side = document.createElement('div');
-  side.className = 'bag-line__side';
+  side.className = 'cart-line__side';
   const price = document.createElement('p');
-  price.className = 'bag-line__price';
+  price.className = 'cart-line__price';
   price.textContent = formatPrice(lineTotal(line));
   const remove = document.createElement('button');
   remove.type = 'button';
-  remove.className = 'bag-line__remove';
+  remove.className = 'cart-line__remove';
   remove.textContent = t('cart.remove');
   remove.setAttribute('aria-label', `${t('cart.remove')}: ${name}`);
   remove.addEventListener('click', () => removeLine(index));
@@ -109,21 +109,21 @@ function renderLine(line, index) {
 
 function render() {
   const count = lines.reduce((sum, line) => sum + line.qty, 0);
-  const countEl = $('bagCount');
+  const countEl = $('cartCount');
   countEl.textContent = count;
   countEl.classList.toggle('is-empty', count === 0);
 
-  const list = $('bagLines');
+  const list = $('cartLines');
   list.replaceChildren(...lines.map(renderLine));
-  $('bagEmpty').hidden = lines.length > 0;
-  $('bagFoot').hidden = lines.length === 0;
-  $('bagTotal').textContent = formatPrice(lines.reduce((sum, line) => sum + lineTotal(line), 0));
+  $('cartEmpty').hidden = lines.length > 0;
+  $('cartFoot').hidden = lines.length === 0;
+  $('cartTotal').textContent = formatPrice(lines.reduce((sum, line) => sum + lineTotal(line), 0));
 
   const url = checkoutUrl();
-  const checkout = $('bagCheckout');
+  const checkout = $('cartCheckout');
   checkout.hidden = !url;
   if (url) checkout.href = url;
-  $('bagPending').hidden = Boolean(url);
+  $('cartPending').hidden = Boolean(url);
 }
 
 function changeQty(index, delta) {
@@ -137,10 +137,10 @@ function removeLine(index) {
   lines.splice(index, 1);
   save();
   render();
-  $('bag').querySelector('.bag__close').focus();
+  $('cart').querySelector('.cart__close').focus();
 }
 
-export function addToBag(slug, size) {
+export function addToCart(slug, size) {
   const existing = lines.find(line => line.slug === slug && line.size === size);
   if (existing) existing.qty += 1;
   else lines.push({ slug, size, qty: 1 });
@@ -150,53 +150,53 @@ export function addToBag(slug, size) {
 }
 
 function bumpCount() {
-  const countEl = $('bagCount');
+  const countEl = $('cartCount');
   countEl.classList.remove('is-bumped');
   void countEl.offsetWidth; // restart the animation
   countEl.classList.add('is-bumped');
 }
 
 /* Everything outside the dialog becomes inert while it's open,
-   which keeps keyboard focus inside the bag. */
+   which keeps keyboard focus inside the cart. */
 function setPageInert(inert) {
   document.querySelector('.site').inert = inert;
 }
 
-export function openBag() {
+export function openCart() {
   lastFocused = document.activeElement;
-  const bag = $('bag');
-  bag.hidden = false;
-  requestAnimationFrame(() => bag.classList.add('is-open'));
+  const cart = $('cart');
+  cart.hidden = false;
+  requestAnimationFrame(() => cart.classList.add('is-open'));
   setPageInert(true);
-  document.body.classList.add('has-open-bag');
-  $('bagButton').setAttribute('aria-expanded', 'true');
-  bag.querySelector('.bag__close').focus();
+  document.body.classList.add('has-open-cart');
+  $('cartButton').setAttribute('aria-expanded', 'true');
+  cart.querySelector('.cart__close').focus();
 }
 
-export function closeBag() {
-  const bag = $('bag');
-  bag.classList.remove('is-open');
+export function closeCart() {
+  const cart = $('cart');
+  cart.classList.remove('is-open');
   setPageInert(false);
-  document.body.classList.remove('has-open-bag');
-  $('bagButton').setAttribute('aria-expanded', 'false');
-  bag.addEventListener('transitionend', () => {
-    if (!bag.classList.contains('is-open')) bag.hidden = true;
+  document.body.classList.remove('has-open-cart');
+  $('cartButton').setAttribute('aria-expanded', 'false');
+  cart.addEventListener('transitionend', () => {
+    if (!cart.classList.contains('is-open')) cart.hidden = true;
   }, { once: true });
   // Fallback when transitions are disabled (prefers-reduced-motion)
-  setTimeout(() => { if (!bag.classList.contains('is-open')) bag.hidden = true; }, 400);
-  // Safari doesn't focus buttons on click, so fall back to the bag button.
-  const returnTo = lastFocused && lastFocused !== document.body ? lastFocused : $('bagButton');
+  setTimeout(() => { if (!cart.classList.contains('is-open')) cart.hidden = true; }, 400);
+  // Safari doesn't focus buttons on click, so fall back to the cart button.
+  const returnTo = lastFocused && lastFocused !== document.body ? lastFocused : $('cartButton');
   returnTo.focus();
 }
 
-export function initBag(catalog) {
+export function initCart(catalog) {
   shopUrl = catalog.shopUrl;
   restore();
 
-  $('bagButton').addEventListener('click', openBag);
-  document.querySelectorAll('[data-bag-close]').forEach(el => el.addEventListener('click', closeBag));
+  $('cartButton').addEventListener('click', openCart);
+  document.querySelectorAll('[data-cart-close]').forEach(el => el.addEventListener('click', closeCart));
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !$('bag').hidden) closeBag();
+    if (event.key === 'Escape' && !$('cart').hidden) closeCart();
   });
 
   onLanguageChange(render);
