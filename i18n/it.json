@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Concrete Dreams — Nessuno può fermare la fame",
+    "title": "Concrete Dreams — No one can stop the hunger",
     "description": "Concrete Dreams: streetwear dalla strada, per la strada. Bomber, t-shirt e cappelli Dreamer.",
     "locale": "it-IT"
   },
@@ -12,15 +12,15 @@
     "cart": "Carrello"
   },
   "hero": {
-    "line1": "Nessuno",
-    "line2": "può fermare",
-    "line3": "la fame.",
+    "line1": "No one",
+    "line2": "can stop",
+    "line3": "the hunger.",
     "cta": "Vedi i pezzi",
     "slogan": "No one can stop the hunger",
     "videoLabel": "Il logo Concrete Dreams in cromo"
   },
   "shop": {
-    "title": "Roba di strada",
+    "title": "I nostri drop",
     "intro": "Ogni pezzo si porta dietro tre cose: fame, sacrificio, rischio. Il resto è rumore.",
     "loadError": "I prodotti non si sono caricati. Ricarica la pagina."
   },

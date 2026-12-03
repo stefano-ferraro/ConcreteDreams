@@ -139,7 +139,7 @@ button { background: none; border: 0; cursor: pointer; }
 .masthead__nav a { text-decoration: underline 3px transparent; text-underline-offset: 6px; transition: text-decoration-color .15s; }
 .masthead__nav a:hover { text-decoration-color: var(--black); }
 
-.masthead__logo .logo__image { height: 36px; width: auto; }
+.masthead__logo .logo__image { height: 46px; width: auto; }
 
 .masthead__tools { display: flex; justify-content: flex-end; align-items: center; gap: 18px; }
 
@@ -385,7 +385,9 @@ button { background: none; border: 0; cursor: pointer; }
 }
 .footer__links { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: start; gap: 8px 24px; }
 .footer__links a:hover { text-decoration: underline 3px; text-underline-offset: 5px; }
-.footer__logo { grid-column: 1; grid-row: 1; font-size: clamp(56px, 9vw, 140px); }
+.footer__logo { grid-column: 1; grid-row: 1; justify-items: start; font-size: clamp(56px, 9vw, 140px); }
+.footer__logo .logo__image { width: min(560px, 80vw); height: auto; filter: invert(1); }   /* the black script, in white */
+.footer__logo .logo__fallback { font-size: inherit; line-height: .86; white-space: normal; }
 .footer__legal {
   grid-column: 1 / -1;
   padding-top: 16px;
@@ -560,7 +562,7 @@ button { background: none; border: 0; cursor: pointer; }
   .masthead { grid-template-columns: auto 1fr auto; gap: 12px; }
   .masthead__nav { display: none; }
   .masthead__logo { justify-self: start; }
-  .masthead__logo .logo__image { height: 28px; }
+  .masthead__logo .logo__image { height: 36px; }
   .masthead__logo .logo__fallback { font-size: 19px; }
   .masthead__tools { gap: 12px; }
 

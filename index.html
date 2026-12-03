@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Italian defaults for crawlers without JS; js/i18n.js rewrites these per language -->
-  <title>Concrete Dreams — Nessuno può fermare la fame</title>
+  <title>Concrete Dreams — No one can stop the hunger</title>
   <meta name="description" content="Concrete Dreams: streetwear dalla strada, per la strada. Bomber, t-shirt e cappelli Dreamer.">
   <link rel="canonical" href="https://concretedreams.it/">
   <link rel="alternate" hreflang="it" href="https://concretedreams.it/">
@@ -33,9 +33,9 @@
         <a href="#about" data-i18n="nav.about"></a>
       </nav>
 
-      <!-- Logo: drop the file at assets/logo.png; the plain wordmark shows until then -->
+      <!-- Logo: assets/logo-script.png (the script cropped from assets/logo.png); the plain wordmark shows if it's missing -->
       <a href="#top" class="masthead__logo logo" aria-label="Concrete Dreams">
-        <img class="logo__image" data-src="assets/logo.png" alt="">
+        <img class="logo__image" data-src="assets/logo-script.png" alt="">
         <span class="logo__fallback" aria-hidden="true">Concrete Dreams</span>
       </a>
 
@@ -127,7 +127,10 @@
         <a href="https://concretedreams.it/policies/privacy-policy" data-i18n="footer.privacy"></a>
         <a href="https://concretedreams.it/policies/terms-of-service" data-i18n="footer.terms"></a>
       </nav>
-      <p class="footer__logo">Concrete<br>Dreams</p>
+      <div class="footer__logo logo" role="img" aria-label="Concrete Dreams">
+        <img class="logo__image" data-src="assets/logo-script.png" alt="">
+        <span class="logo__fallback" aria-hidden="true">Concrete<br>Dreams</span>
+      </div>
       <p class="footer__legal">© <span id="year"></span> Concrete Dreams. <span data-i18n="footer.rights"></span></p>
     </footer>
   </div>
